@@ -4,7 +4,6 @@ import {
   Sun,
   Clock,
   Radio,
-  AlertTriangle,
   Zap,
   Compass,
   Flame,
@@ -33,7 +32,7 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
 
   if (!data) return null;
 
-  const isFallback = data.meta.scoringMode === 'spatio_temporal_fallback';
+  const isPersonalized = data.meta.scoringMode !== 'spatio_temporal_fallback';
   const weather = data.contextSummary.weather;
   const timeSlot = data.contextSummary.timeSlot;
   const sessionTags = data.contextSummary.sessionTags || [];
@@ -52,42 +51,36 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
   return (
     <section className="bg-card border border-border-subtle rounded-2xl p-4 sm:p-5 shadow-card">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        {/* Left: Mode & Telemetry */}
+        {/* Left: Status & Count */}
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
-                isFallback
-                  ? 'bg-accent-amber/15 text-accent-amber border border-accent-amber/30'
-                  : 'bg-accent-primary/15 text-accent-primary border border-accent-primary/30'
+                isPersonalized
+                  ? 'bg-accent-primary/15 text-accent-primary border border-accent-primary/30'
+                  : 'bg-card-subtle text-text-secondary border border-border-subtle'
               }`}
             >
-              {isFallback ? (
+              {isPersonalized ? (
                 <>
-                  <AlertTriangle className="w-3.5 h-3.5" />
-                  <span>Fallback spazio-temporale</span>
+                  <Zap className="w-3.5 h-3.5" />
+                  <span>Personalizzato su Spotify</span>
                 </>
               ) : (
                 <>
-                  <Zap className="w-3.5 h-3.5" />
-                  <span>Context-Driven attivo</span>
+                  <Compass className="w-3.5 h-3.5 text-accent-primary" />
+                  <span>Eventi vicino a te</span>
                 </>
               )}
             </span>
 
-            {data.meta.isEventsCacheStale && (
-              <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs bg-card-subtle text-text-muted border border-border-subtle">
-                Cache resiliente attiva
-              </span>
-            )}
-
             <span className="text-xs text-text-muted">
-              {data.meta.totalMatches} eventi in {data.meta.responseTimeMs} ms
+              {data.meta.totalMatches} concerti disponibili
             </span>
           </div>
 
           <h2 className="text-base sm:text-lg font-bold text-white">
-            Stato contestuale rilevato
+            Intorno a te adesso
           </h2>
         </div>
 
@@ -134,7 +127,7 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
             </div>
           </div>
 
-          {/* Spatial Scope + Heatmap shortcut */}
+          {/* Spatial Scope + Map shortcut */}
           <div className="col-span-2 sm:col-span-1 bg-card-subtle border border-border-subtle rounded-xl p-2.5 flex items-center justify-between space-x-2">
             <div className="flex items-center space-x-2.5 min-w-0">
               <div className="w-8 h-8 rounded-lg bg-accent-emerald/15 text-accent-emerald flex items-center justify-center flex-shrink-0">
@@ -154,8 +147,8 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
               <button
                 onClick={onOpenHeatmap}
                 className="p-2 rounded-lg bg-accent-primary/15 hover:bg-accent-primary text-accent-primary hover:text-on-accent transition-colors flex-shrink-0"
-                title="Apri mappa termica"
-                aria-label="Apri mappa termica"
+                title="Vedi sulla mappa"
+                aria-label="Vedi sulla mappa"
               >
                 <Flame className="w-4 h-4" />
               </button>
@@ -164,11 +157,11 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
         </div>
       </div>
 
-      {/* Session Musical Footprint */}
+      {/* Musical Footprint */}
       <div className="mt-4 pt-3.5 border-t border-border-subtle flex flex-wrap items-center gap-2">
         <span className="text-xs text-text-muted flex items-center space-x-1.5 font-medium mr-1">
           <Radio className="w-3.5 h-3.5 text-accent-primary" />
-          <span>Sessione recente:</span>
+          <span>Dai tuoi ascolti recenti:</span>
         </span>
 
         {sessionTags.length > 0 ? (
@@ -177,15 +170,12 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
               key={idx}
               className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-card-subtle text-text-primary text-xs border border-border-subtle"
             >
-              <span className="font-medium">{tag.name}</span>
-              <span className="text-accent-primary font-mono text-[10px]">
-                {(tag.weight * 100).toFixed(0)}%
-              </span>
+              <span className="font-medium capitalize">{tag.name}</span>
             </span>
           ))
         ) : (
           <span className="text-xs text-text-muted">
-            Nessun ascolto Spotify recente rilevato — ranking guidato da distanza, orario e meteo.
+            Accedi con Spotify per ordinare i concerti in base alla musica che stai ascoltando.
           </span>
         )}
       </div>

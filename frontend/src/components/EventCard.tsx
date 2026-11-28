@@ -73,8 +73,8 @@ export const EventCard: React.FC<EventCardProps> = ({
         {/* Score Pill */}
         <div className="absolute top-3 left-3">
           <div className={`px-3 py-1 rounded-full text-xs flex items-baseline space-x-1 ${getScoreBadge(score)}`}>
-            <span className="text-sm leading-none">{score}</span>
-            <span className="text-[10px] font-medium opacity-80">/100 match</span>
+            <span className="text-sm leading-none">{score}%</span>
+            <span className="text-[10px] font-medium opacity-80">per te</span>
           </div>
         </div>
 
@@ -149,20 +149,20 @@ export const EventCard: React.FC<EventCardProps> = ({
         <div className="bg-card-subtle rounded-xl p-3 text-xs space-y-1">
           <div className="flex items-center space-x-1.5 text-accent-primary font-semibold text-[11px]">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Perché questo match</span>
+            <span>Scelto per te</span>
           </div>
           <p className="text-text-secondary leading-relaxed line-clamp-2">
             {naturalLanguageReason}
           </p>
         </div>
 
-        {/* Sub-scores Accordion */}
+        {/* Compatibility Details Accordion */}
         <div>
           <button
             onClick={() => setShowSubScores(!showSubScores)}
             className="w-full flex items-center justify-between text-[11px] text-text-muted hover:text-white py-1 transition-colors"
           >
-            <span>Scomposizione score contestuale</span>
+            <span>Dettagli compatibilità</span>
             {showSubScores ? (
               <ChevronUp className="w-3.5 h-3.5" />
             ) : (
@@ -173,19 +173,19 @@ export const EventCard: React.FC<EventCardProps> = ({
           {showSubScores && (
             <div className="mt-2 grid grid-cols-2 gap-2 text-[11px] bg-card-subtle p-3 rounded-xl">
               <div className="flex justify-between">
-                <span className="text-text-muted">Semantica</span>
+                <span className="text-text-muted">Gusti musicali</span>
                 <span className="font-mono font-semibold text-accent-primary">
                   {(subScores.semanticSim * 100).toFixed(0)}%
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-text-muted">Tempo</span>
+                <span className="text-text-muted">Orario</span>
                 <span className="font-mono font-semibold text-white">
                   {(subScores.timeCongruence * 100).toFixed(0)}%
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-text-muted">Spazio</span>
+                <span className="text-text-muted">Vicinanza</span>
                 <span className="font-mono font-semibold text-white">
                   {(subScores.spatialDecay * 100).toFixed(0)}%
                 </span>

@@ -22,7 +22,7 @@ export const FavoritesView: React.FC<FavoritesViewProps> = ({
           I tuoi <span className="text-accent-primary">preferiti</span>
         </h1>
         <p className="text-xs sm:text-sm text-text-secondary mt-0.5">
-          Concerti salvati localmente sul dispositivo tramite Local-First Privacy-by-Design.
+          Concerti salvati direttamente sul tuo dispositivo, senza account o server.
         </p>
       </div>
 
@@ -47,8 +47,8 @@ export const FavoritesView: React.FC<FavoritesViewProps> = ({
           <div className="bg-card border border-border-subtle rounded-2xl p-3.5 sm:p-4 flex items-start space-x-3 text-xs">
             <ShieldCheck className="w-4 h-4 text-accent-primary flex-shrink-0 mt-0.5" />
             <p className="text-text-secondary leading-relaxed">
-              <strong className="text-white">Archiviazione Local-First: </strong>
-              Questa lista risiede esclusivamente nel <code className="font-mono text-accent-primary">localStorage</code> di questo dispositivo e non viene mai inviata ai server.
+              <strong className="text-white">Salvati solo sul dispositivo: </strong>
+              Questa lista resta unicamente nella memoria del tuo browser e non viene mai inviata ai server.
             </p>
           </div>
 

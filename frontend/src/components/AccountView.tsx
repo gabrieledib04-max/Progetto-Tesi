@@ -61,8 +61,8 @@ export const AccountView: React.FC<AccountViewProps> = ({
             </div>
             <p className="text-xs text-text-secondary leading-relaxed">
               {session.authenticated
-                ? 'Connesso con scope limitato agli ultimi brani riprodotti. I token sono cifrati a riposo con AES-256-GCM e scadono automaticamente.'
-                : 'Attualmente stai navigando in modalità Fallback Spazio-Temporale. Accedi per attivare l\'affinità musicale dalla tua sessione.'}
+                ? 'Account Spotify collegato solo agli ascolti recenti, senza salvare la tua cronologia.'
+                : 'Stai scoprendo concerti in base a posizione, orario e meteo. Connetti Spotify per ordinare gli eventi in base a ciò che stai ascoltando.'}
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
                 onClick={onOpenPrivacyTab}
                 className="text-xs text-text-secondary hover:text-accent-primary underline underline-offset-4 transition-colors"
               >
-                Leggi dettagli Privacy-by-Design
+                Leggi come gestiamo la tua privacy
               </button>
 
               <div className="flex flex-wrap items-center gap-2.5">
@@ -139,11 +139,8 @@ export const AccountView: React.FC<AccountViewProps> = ({
         <div className="flex items-center justify-between">
           <h3 className="text-sm sm:text-base font-bold text-white flex items-center space-x-2">
             <Radio className="w-4 h-4 text-accent-primary" />
-            <span>Vettore generi della sessione corrente</span>
+            <span>I tuoi generi del momento</span>
           </h3>
-          <span className="text-xs text-text-muted font-mono">
-            lambda = 0.15
-          </span>
         </div>
 
         {sessionTags.length > 0 ? (
@@ -167,7 +164,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
           </div>
         ) : (
           <p className="text-xs text-text-muted leading-relaxed">
-            Nessun vettore di generi attivo in questa sessione. Connetti Spotify per popolare la sessione recente.
+            Nessun genere musicale rilevato in questa sessione. Connetti Spotify per personalizzare gli eventi sui tuoi ascolti.
           </p>
         )}
 

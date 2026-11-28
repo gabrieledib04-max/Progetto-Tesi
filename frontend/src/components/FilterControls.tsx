@@ -120,7 +120,7 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
               className="bg-transparent text-white font-medium focus:outline-none cursor-pointer"
             >
               <option value="relevance" className="bg-card text-white">
-                Rilevanza contestuale
+                Scelti per te
               </option>
               <option value="date" className="bg-card text-white">
                 Data concerto

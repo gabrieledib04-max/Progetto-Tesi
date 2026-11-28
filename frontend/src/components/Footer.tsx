@@ -10,7 +10,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
     <footer className="mt-16 pt-8 pb-28 sm:pb-32 border-t border-border-subtle/80 text-center">
       <div className="max-w-3xl mx-auto px-4 space-y-4">
         <p className="text-xs font-semibold text-white">
-          EventSpot — Tesi in Ingegneria Informatica
+          EventSpot — Concerti ed eventi live intorno a te
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-text-muted">
@@ -40,16 +40,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
             onClick={() => onOpenLegal('architecture')}
             className="hover:text-white transition-colors"
           >
-            Privacy-by-Design
+            Come funziona
           </button>
-          <a
-            href="/v1/docs"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-accent-primary transition-colors"
-          >
-            OpenAPI Docs
-          </a>
           <a
             href="https://github.com/gabrieledib04-max/Progetto-Tesi"
             target="_blank"

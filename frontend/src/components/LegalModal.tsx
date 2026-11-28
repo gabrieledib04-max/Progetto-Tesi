@@ -36,7 +36,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
     { id: 'privacy', label: 'Privacy', icon: Lock },
     { id: 'cookie', label: 'Cookie', icon: Cookie },
     { id: 'terms', label: 'Termini', icon: FileText },
-    { id: 'architecture', label: 'Privacy-by-Design', icon: ShieldCheck },
+    { id: 'architecture', label: 'Come funziona', icon: ShieldCheck },
   ];
 
   return (
@@ -154,12 +154,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             <div className="space-y-4">
               <h4 className="text-base font-bold text-white">Termini di Utilizzo & Note Legali</h4>
               <p>
-                EventSpot è un prototipo sperimentale realizzato nell'ambito di una tesi di laurea triennale in Ingegneria Informatica presso il Politecnico di Bari.
+                EventSpot è un servizio gratuito per scoprire concerti ed eventi musicali dal vivo vicino alla tua posizione.
               </p>
               <ul className="space-y-2 list-disc list-inside text-xs sm:text-sm">
-                <li>EventSpot non effettua vendita diretta di biglietti né gestisce transazioni di pagamento: i link di acquisto reindirizzano verso le piattaforme ufficiali (Ticketmaster e biglietterie collegate).</li>
-                <li>I dati musicali di sessione appartengono a Spotify Web API e non vengono impiegati per l'addestramento di modelli di Machine Learning.</li>
-                <li>I dati cartografici della mappa termica utilizzano OpenStreetMap & CARTO DarkMatter.</li>
+                <li>EventSpot non effettua vendita diretta di biglietti né gestisce transazioni di pagamento: i link di acquisto reindirizzano verso le piattaforme ufficiali e le biglietterie collegate.</li>
+                <li>I dati musicali di sessione appartengono a Spotify Web API e restano limitati all'ascolto recente.</li>
+                <li>I dati cartografici della mappa utilizzano Esri World Dark Gray & OpenStreetMap.</li>
                 <li>I dati meteorologici in tempo reale sono forniti da Open-Meteo API.</li>
               </ul>
             </div>
@@ -170,34 +170,31 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <div className="space-y-1.5">
                 <h4 className="text-sm font-bold text-white flex items-center space-x-2">
                   <Radio className="w-4 h-4 text-accent-primary" />
-                  <span>Dal Context-Aware al Context-Driven (Pagano et al., 2016)</span>
+                  <span>Suggerimenti sul tuo momento attuale</span>
                 </h4>
                 <p>
-                  Il target della raccomandazione non è uno User ID storico profilato nel tempo, ma lo Stato Contestuale immediato:
+                  EventSpot abbina i generi dei tuoi ascolti recenti su Spotify alla tua posizione, all'orario, al meteo della serata e al budget che hai scelto, senza creare profili permanenti su di te.
                 </p>
-                <div className="bg-card-subtle p-3 rounded-xl font-mono text-xs text-accent-primary border border-border-subtle">
-                  C = ⟨ T_session, slot_now, loc_user, W_now, B_max ⟩
-                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="bg-card-subtle border border-border-subtle p-3.5 rounded-2xl space-y-1">
                   <div className="flex items-center space-x-2 text-white font-semibold">
                     <Database className="w-4 h-4 text-accent-primary" />
-                    <span>Zero Persistenza Storica</span>
+                    <span>Zero cronologia salvata</span>
                   </div>
                   <p className="text-text-muted">
-                    Nessun brano ascoltato viene archiviato. Decadimento esponenziale sui generi recenti e scadenza TTL su tutte le cache.
+                    Nessun brano ascoltato viene archiviato su database: contano solo i tuoi gusti del momento e le sessioni scadono in automatico.
                   </p>
                 </div>
 
                 <div className="bg-card-subtle border border-border-subtle p-3.5 rounded-2xl space-y-1">
                   <div className="flex items-center space-x-2 text-white font-semibold">
                     <ShieldCheck className="w-4 h-4 text-accent-primary" />
-                    <span>Scoring White-Box & Heatmap</span>
+                    <span>Spiegazione trasparente</span>
                   </div>
                   <p className="text-text-muted">
-                    Combinazione deterministica TF-IDF Cosine, congruenza weekday-hour, decadimento Haversine, meteo e rappresentazione su mappa termica.
+                    Ogni concerto mostra chiaramente perché è adatto a te, includendo distanza, fascia oraria e copertura indoor/outdoor.
                   </p>
                 </div>
               </div>

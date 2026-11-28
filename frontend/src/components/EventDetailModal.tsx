@@ -82,7 +82,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
 
           <div className="absolute bottom-3 left-5">
             <span className="px-3.5 py-1.5 rounded-full bg-accent-primary text-on-accent font-extrabold text-xs sm:text-sm shadow-accent">
-              {score}/100 Match contestuale
+              {score}% per te
             </span>
           </div>
         </div>
@@ -104,7 +104,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
           <div className="bg-card-subtle rounded-2xl p-4 space-y-1.5 border border-border-subtle">
             <h4 className="text-xs font-bold text-accent-primary flex items-center space-x-1.5">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Perché ti viene raccomandato</span>
+              <span>Perché te lo consigliamo</span>
             </h4>
             <p className="text-text-secondary leading-relaxed text-xs sm:text-sm">
               {naturalLanguageReason}

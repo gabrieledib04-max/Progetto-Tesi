@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState, useMemo } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
-  Flame,
   Navigation,
   Maximize2,
   MapPin,
@@ -12,7 +11,8 @@ import {
   ShieldCheck,
   Sun,
   X,
-  Zap,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { ScoredEvent } from '@eventspot/shared';
 import { SearchFilters } from '../api/client.js';
@@ -20,12 +20,23 @@ import { SearchFilters } from '../api/client.js';
 interface HeatPoint {
   lat: number;
   lon: number;
-  intensity: number; // 0.0 to 1.0
+  intensity: number; // Combined density + affinity [0.22, 0.96]
+}
+
+interface VenueGroup {
+  key: string;
+  lat: number;
+  lon: number;
+  venueName: string;
+  city: string;
+  maxScore: number;
+  matches: ScoredEvent[];
+  intensity: number;
 }
 
 /**
- * Generates a 256-entry RGBA lookup table matching EventSpot OLED + Carta da Zucchero palette:
- * Deep Navy -> Cyan -> Carta da Zucchero (#6bb8d9) -> Hot Amber -> Blaze Coral
+ * Generates a 256-entry RGBA lookup table with smooth atmospheric transitions:
+ * Deep Sapphire Haze -> Cyan -> Carta da Zucchero (#6bb8d9) -> Stage Gold -> Coral Hotspot -> Soft Core
  */
 function buildThermalPalette(): Uint8ClampedArray {
   const canvas = document.createElement('canvas');
@@ -35,11 +46,12 @@ function buildThermalPalette(): Uint8ClampedArray {
   if (!ctx) return new Uint8ClampedArray(256 * 4);
 
   const grad = ctx.createLinearGradient(0, 0, 256, 0);
-  grad.addColorStop(0.0, 'rgba(30, 58, 138, 0)');
-  grad.addColorStop(0.25, 'rgba(56, 189, 248, 0.55)');
-  grad.addColorStop(0.50, 'rgba(107, 184, 217, 0.78)');
-  grad.addColorStop(0.75, 'rgba(245, 158, 11, 0.90)');
-  grad.addColorStop(1.0, 'rgba(239, 68, 68, 0.96)');
+  grad.addColorStop(0.0, 'rgba(15, 23, 42, 0)');
+  grad.addColorStop(0.22, 'rgba(56, 189, 248, 0.42)');
+  grad.addColorStop(0.48, 'rgba(107, 184, 217, 0.72)');
+  grad.addColorStop(0.72, 'rgba(251, 191, 36, 0.86)');
+  grad.addColorStop(0.90, 'rgba(244, 63, 94, 0.94)');
+  grad.addColorStop(1.0, 'rgba(255, 241, 242, 0.98)');
 
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 1);
@@ -95,6 +107,26 @@ class ThermalCanvasLayer extends L.Layer {
     return this;
   }
 
+  private drawGaussianSpot(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    radius: number,
+    peakAlpha: number
+  ) {
+    const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    grad.addColorStop(0.0, `rgba(255, 255, 255, ${peakAlpha})`);
+    grad.addColorStop(0.28, `rgba(255, 255, 255, ${peakAlpha * 0.62})`);
+    grad.addColorStop(0.56, `rgba(255, 255, 255, ${peakAlpha * 0.24})`);
+    grad.addColorStop(0.84, `rgba(255, 255, 255, ${peakAlpha * 0.05})`);
+    grad.addColorStop(1.0, 'rgba(255, 255, 255, 0)');
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
   private redraw = () => {
     const map = this.mapRef;
     const canvas = this.canvas;
@@ -118,39 +150,36 @@ class ThermalCanvasLayer extends L.Layer {
     if (this.points.length === 0) return;
 
     const zoom = map.getZoom();
-    // Smooth zoom-adaptive kernel radius so urban clusters blend naturally
-    const radius = Math.max(36, Math.min(82, 24 + zoom * 3.5));
+    const baseRadius = Math.max(38, Math.min(86, 24 + zoom * 3.8));
+    const ambientRadius = baseRadius * 1.45;
+    const coreRadius = baseRadius * 0.72;
 
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
 
     for (const pt of this.points) {
       const p = map.latLngToContainerPoint([pt.lat, pt.lon]);
-      if (p.x < -radius || p.y < -radius || p.x > size.x + radius || p.y > size.y + radius) {
+      if (
+        p.x < -ambientRadius ||
+        p.y < -ambientRadius ||
+        p.x > size.x + ambientRadius ||
+        p.y > size.y + ambientRadius
+      ) {
         continue;
       }
 
-      const alpha = Math.max(0.20, Math.min(0.88, pt.intensity));
-      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
-      grad.addColorStop(0.0, `rgba(255, 255, 255, ${alpha})`);
-      grad.addColorStop(0.28, `rgba(255, 255, 255, ${alpha * 0.68})`);
-      grad.addColorStop(0.55, `rgba(255, 255, 255, ${alpha * 0.30})`);
-      grad.addColorStop(0.82, `rgba(255, 255, 255, ${alpha * 0.08})`);
-      grad.addColorStop(1.0, 'rgba(255, 255, 255, 0)');
-
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-      ctx.fill();
+      const peak = Math.max(0.18, Math.min(0.82, pt.intensity * 0.78));
+      // Two-pass smooth bloom: wide atmospheric halo + radiant venue core
+      this.drawGaussianSpot(ctx, p.x, p.y, ambientRadius, peak * 0.38);
+      this.drawGaussianSpot(ctx, p.x, p.y, coreRadius, peak * 0.76);
     }
     ctx.restore();
 
-    // Map greyscale accumulated heat to LUT thermal palette
     const imgData = ctx.getImageData(0, 0, size.x, size.y);
     const pixels = imgData.data;
 
     for (let i = 0; i < pixels.length; i += 4) {
-      const heat = pixels[i]; // R channel in 0..255
+      const heat = pixels[i];
       if (heat < 5) {
         pixels[i + 3] = 0;
         continue;
@@ -198,39 +227,78 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const userLayerRef = useRef<L.LayerGroup | null>(null);
 
-  const [heatMode, setHeatMode] = useState<'score' | 'density'>('score');
-  const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
+  const [selectedVenueKey, setSelectedVenueKey] = useState<string | null>(null);
+  const [venueSlideIndex, setVenueSlideIndex] = useState<number>(0);
 
-  const selectedMatch = useMemo(
-    () => matches.find((m) => m.event.id === selectedMatchId) || null,
-    [matches, selectedMatchId]
-  );
+  // Unified density + match affinity grouping by venue coordinates
+  const venueGroups = useMemo<VenueGroup[]>(() => {
+    const grouped = new Map<
+      string,
+      { lat: number; lon: number; venueName: string; city: string; maxScore: number; matches: ScoredEvent[] }
+    >();
 
-  // Compute aggregated heat points by venue so multiple shows at the same club form natural gradients
-  const heatPoints = useMemo<HeatPoint[]>(() => {
-    const venueGroups = new Map<string, { lat: number; lon: number; maxScore: number; count: number }>();
     for (const m of matches) {
-      const { lat, lon } = m.event.venue;
+      const { lat, lon, name, city } = m.event.venue;
       if (!lat || !lon) continue;
       const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
-      const prev = venueGroups.get(key);
-      if (!prev) {
-        venueGroups.set(key, { lat, lon, maxScore: m.score, count: 1 });
+      const existing = grouped.get(key);
+      if (!existing) {
+        grouped.set(key, {
+          lat,
+          lon,
+          venueName: name,
+          city,
+          maxScore: m.score,
+          matches: [m],
+        });
       } else {
-        prev.maxScore = Math.max(prev.maxScore, m.score);
-        prev.count += 1;
+        existing.maxScore = Math.max(existing.maxScore, m.score);
+        existing.matches.push(m);
       }
     }
 
-    return Array.from(venueGroups.values()).map((g) => ({
-      lat: g.lat,
-      lon: g.lon,
-      intensity:
-        heatMode === 'score'
-          ? Math.max(0.28, g.maxScore / 100)
-          : Math.min(0.88, 0.36 + Math.log2(g.count + 1) * 0.22),
-    }));
-  }, [matches, heatMode]);
+    return Array.from(grouped.entries()).map(([key, g]) => {
+      const sortedMatches = [...g.matches].sort((a, b) => b.score - a.score);
+      const affinityFactor = g.maxScore / 100;
+      const densityFactor = Math.min(1.0, Math.log2(g.matches.length + 1) / 3.0);
+      const combinedIntensity = Math.max(
+        0.24,
+        Math.min(0.95, 0.55 * affinityFactor + 0.45 * densityFactor)
+      );
+
+      return {
+        key,
+        lat: g.lat,
+        lon: g.lon,
+        venueName: g.venueName,
+        city: g.city,
+        maxScore: g.maxScore,
+        matches: sortedMatches,
+        intensity: combinedIntensity,
+      };
+    });
+  }, [matches]);
+
+  const selectedVenue = useMemo(
+    () => venueGroups.find((v) => v.key === selectedVenueKey) || null,
+    [venueGroups, selectedVenueKey]
+  );
+
+  const activeMatch = useMemo(() => {
+    if (!selectedVenue || selectedVenue.matches.length === 0) return null;
+    const safeIdx = Math.min(venueSlideIndex, selectedVenue.matches.length - 1);
+    return selectedVenue.matches[safeIdx];
+  }, [selectedVenue, venueSlideIndex]);
+
+  const heatPoints = useMemo<HeatPoint[]>(
+    () =>
+      venueGroups.map((v) => ({
+        lat: v.lat,
+        lon: v.lon,
+        intensity: v.intensity,
+      })),
+    [venueGroups]
+  );
 
   // Initialize Leaflet Map once
   useEffect(() => {
@@ -245,11 +313,11 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    // Dark OLED basemap: optional MapTiler Dark, otherwise free Esri World Dark Gray Canvas (zero API key required!)
     const mapTilerKey = import.meta.env.VITE_MAPTILER_API_KEY as string | undefined;
     if (mapTilerKey && !mapTilerKey.startsWith('your_')) {
       L.tileLayer(`https://api.maptiler.com/maps/dataviz-dark/256/{z}/{x}/{y}.png?key=${mapTilerKey}`, {
         maxZoom: 19,
+        className: 'eventspot-base-tiles',
         attribution: '&copy; MapTiler &copy; OpenStreetMap',
       }).addTo(map);
     } else {
@@ -258,6 +326,7 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
         {
           maxNativeZoom: 16,
           maxZoom: 18,
+          className: 'eventspot-base-tiles',
           attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
         }
       ).addTo(map);
@@ -282,7 +351,7 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
     const markersGroup = L.layerGroup().addTo(map);
 
     map.on('click', () => {
-      setSelectedMatchId(null);
+      setSelectedVenueKey(null);
     });
 
     mapInstanceRef.current = map;
@@ -300,7 +369,7 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
     };
   }, []);
 
-  // Update center, user radius perimeter & heatmap points when data changes
+  // Update layers when venue data or location changes
   useEffect(() => {
     const map = mapInstanceRef.current;
     const heatLayer = heatLayerRef.current;
@@ -309,60 +378,67 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
 
     if (!map || !heatLayer || !userLayer || !markersLayer) return;
 
-    // 1. Update Heat Layer
     heatLayer.setPoints(heatPoints);
 
-    // 2. Update User Position & Search Perimeter R_max
+    // Search perimeter & pulsing user GPS dot
     userLayer.clearLayers();
     L.circle([filters.lat, filters.lon], {
       radius: filters.radiusKm * 1000,
       color: '#6bb8d9',
-      weight: 1.5,
-      opacity: 0.35,
-      dashArray: '6 6',
+      weight: 1.25,
+      opacity: 0.25,
+      dashArray: '5 7',
       fillColor: '#6bb8d9',
-      fillOpacity: 0.02,
+      fillOpacity: 0.015,
       interactive: false,
     }).addTo(userLayer);
 
     const userDotIcon = L.divIcon({
       className: 'eventspot-user-pin',
-      html: `<div style="width:16px;height:16px;border-radius:9999px;background:#6bb8d9;border:3px solid #06131a;box-shadow:0 0 14px rgba(107,184,217,0.9);"></div>`,
-      iconSize: [16, 16],
-      iconAnchor: [8, 8],
+      html: `<div style="position:relative;width:24px;height:24px;display:flex;align-items:center;justify-content:center;">
+        <div class="eventspot-user-pulse" style="position:absolute;width:22px;height:22px;border-radius:9999px;background:rgba(107,184,217,0.45);"></div>
+        <div style="position:relative;width:12px;height:12px;border-radius:9999px;background:#6bb8d9;border:2.5px solid #06131a;box-shadow:0 0 12px rgba(107,184,217,0.9);"></div>
+      </div>`,
+      iconSize: [24, 24],
+      iconAnchor: [12, 12],
     });
     L.marker([filters.lat, filters.lon], { icon: userDotIcon, interactive: false }).addTo(userLayer);
 
-    // 3. Update Interactive Event Markers
+    // Sleek grouped venue markers
     markersLayer.clearLayers();
-    matches.forEach((m) => {
-      const { lat, lon } = m.event.venue;
-      if (!lat || !lon) return;
-
-      const isSelected = m.event.id === selectedMatchId;
-      const bg = isSelected ? '#6bb8d9' : 'rgba(19, 20, 23, 0.92)';
+    venueGroups.forEach((group) => {
+      const isSelected = group.key === selectedVenueKey;
+      const count = group.matches.length;
+      const bg = isSelected ? '#6bb8d9' : 'rgba(15, 17, 22, 0.88)';
       const fg = isSelected ? '#06131a' : '#ffffff';
-      const border = isSelected ? '#ffffff' : 'rgba(107, 184, 217, 0.65)';
-      const scale = isSelected ? 'transform:scale(1.12);' : '';
+      const border = isSelected ? '#ffffff' : 'rgba(107, 184, 217, 0.55)';
+      const countChip =
+        count > 1
+          ? `<span style="margin-left:5px;padding:1px 5px;border-radius:9999px;background:${
+              isSelected ? 'rgba(6,19,26,0.18)' : 'rgba(107,184,217,0.22)'
+            };color:${isSelected ? '#06131a' : '#6bb8d9'};font-size:10px;font-weight:700;">${count}</span>`
+          : '';
 
       const pinIcon = L.divIcon({
         className: 'eventspot-event-pin',
-        html: `<div style="display:inline-flex;align-items:center;justify-content:center;padding:4px 9px;border-radius:9999px;background:${bg};color:${fg};border:1.5px solid ${border};font-weight:800;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,0.65);white-space:nowrap;cursor:pointer;${scale}">${m.score}%</div>`,
-        iconSize: [44, 24],
-        iconAnchor: [22, 12],
+        html: `<div style="display:inline-flex;align-items:center;justify-content:center;padding:4px 9px;border-radius:9999px;background:${bg};color:${fg};border:1.5px solid ${border};backdrop-filter:blur(10px);font-weight:800;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:0 6px 18px rgba(0,0,0,0.65);white-space:nowrap;cursor:pointer;${
+          isSelected ? 'transform:scale(1.12);' : ''
+        }"><span>${group.maxScore}%</span>${countChip}</div>`,
+        iconSize: [count > 1 ? 64 : 46, 24],
+        iconAnchor: [count > 1 ? 32 : 23, 12],
       });
 
-      const marker = L.marker([lat, lon], { icon: pinIcon });
+      const marker = L.marker([group.lat, group.lon], { icon: pinIcon });
       marker.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
-        setSelectedMatchId(m.event.id);
-        map.panTo([lat, lon], { animate: true });
+        setSelectedVenueKey(group.key);
+        setVenueSlideIndex(0);
+        map.panTo([group.lat, group.lon], { animate: true });
       });
       marker.addTo(markersLayer);
     });
-  }, [matches, heatPoints, filters.lat, filters.lon, filters.radiusKm, selectedMatchId]);
+  }, [venueGroups, heatPoints, filters.lat, filters.lon, filters.radiusKm, selectedVenueKey]);
 
-  // Smooth pan when city center changes
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map) return;
@@ -373,16 +449,12 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
 
   const handleFitEvents = () => {
     const map = mapInstanceRef.current;
-    if (!map || matches.length === 0) return;
+    if (!map || venueGroups.length === 0) return;
 
-    const coords: [number, number][] = matches
-      .filter((m) => m.event.venue.lat && m.event.venue.lon)
-      .map((m) => [m.event.venue.lat, m.event.venue.lon]);
+    const coords: [number, number][] = venueGroups.map((v) => [v.lat, v.lon]);
     coords.push([filters.lat, filters.lon]);
 
-    if (coords.length > 0) {
-      map.fitBounds(L.latLngBounds(coords), { padding: [50, 50], maxZoom: 13 });
-    }
+    map.fitBounds(L.latLngBounds(coords), { padding: [55, 55], maxZoom: 13 });
   };
 
   const handleLocateMe = () => {
@@ -397,52 +469,30 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Header & Heatmap Mode Toggle */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Clean Header (unified map — no technical jargon) */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Mappa termica <span className="text-accent-primary">live</span>
+            Mappa concerti <span className="text-accent-primary">live</span>
           </h1>
           <p className="text-xs sm:text-sm text-text-secondary mt-0.5">
-            Intensità calcolata su score Context-Driven, raggio {filters.radiusKm} km e prossimità venue.
+            Densità degli eventi e affinità con i tuoi gusti entro {filters.radiusKm} km.
           </p>
         </div>
 
-        {/* Segmented Control (iOS style) */}
-        <div className="inline-flex p-1 rounded-full bg-card border border-border-subtle self-start sm:self-auto">
-          <button
-            onClick={() => setHeatMode('score')}
-            className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-              heatMode === 'score'
-                ? 'bg-accent-primary text-on-accent font-bold shadow-subtle'
-                : 'text-text-secondary hover:text-white'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>Affinità Match</span>
-          </button>
-          <button
-            onClick={() => setHeatMode('density')}
-            className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-              heatMode === 'density'
-                ? 'bg-accent-primary text-on-accent font-bold shadow-subtle'
-                : 'text-text-secondary hover:text-white'
-            }`}
-          >
-            <Flame className="w-3.5 h-3.5" />
-            <span>Densità Eventi</span>
-          </button>
-        </div>
+        <span className="text-xs text-text-muted">
+          {matches.length} concerti in {venueGroups.length} locali
+        </span>
       </div>
 
       {/* Interactive Map Stage */}
-      <div className="relative w-full h-[62vh] min-h-[430px] max-h-[680px] rounded-3xl overflow-hidden border border-border-subtle shadow-popover bg-[#08090b]">
-        {/* Top Floating Controls over Map */}
-        <div className="absolute top-3 left-3 right-3 z-[350] flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-          <div className="flex flex-wrap items-center gap-1.5 pointer-events-auto">
+      <div className="relative w-full h-[64vh] min-h-[460px] max-h-[700px] rounded-3xl overflow-hidden border border-white/10 ring-1 ring-white/5 shadow-popover bg-[#08090b]">
+        {/* Top Floating Controls Dock */}
+        <div className="absolute top-3.5 left-3.5 right-3.5 z-[350] flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div className="flex flex-wrap items-center gap-1.5 pointer-events-auto p-1 rounded-full bg-[#0e1015]/80 backdrop-blur-2xl border border-white/10 shadow-card">
             <button
               onClick={handleLocateMe}
-              className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-full bg-card/90 hover:bg-card backdrop-blur-xl border border-white/10 text-xs font-semibold text-white shadow-subtle"
+              className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-full hover:bg-white/10 text-xs font-semibold text-white transition-colors"
             >
               <Navigation className="w-3.5 h-3.5 text-accent-primary" />
               <span>GPS</span>
@@ -456,10 +506,10 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
                 <button
                   key={city.name}
                   onClick={() => onChangeLocation(city.lat, city.lon)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold backdrop-blur-xl border transition-colors ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-accent-primary text-on-accent border-accent-primary font-bold'
-                      : 'bg-card/85 text-text-secondary hover:text-white border-white/10'
+                      ? 'bg-accent-primary text-on-accent font-bold shadow-subtle'
+                      : 'text-text-secondary hover:text-white hover:bg-white/5'
                   }`}
                 >
                   {city.name}
@@ -470,34 +520,37 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
 
           <button
             onClick={handleFitEvents}
-            disabled={matches.length === 0}
-            className="pointer-events-auto inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-card/90 hover:bg-card backdrop-blur-xl border border-white/10 text-xs font-semibold text-white shadow-subtle disabled:opacity-40"
+            disabled={venueGroups.length === 0}
+            className="pointer-events-auto inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-full bg-[#0e1015]/80 hover:bg-[#161920] backdrop-blur-2xl border border-white/10 text-xs font-semibold text-white shadow-card disabled:opacity-40 transition-colors"
           >
             <Maximize2 className="w-3.5 h-3.5 text-accent-primary" />
-            <span>Adatta eventi ({matches.length})</span>
+            <span>Adatta vista</span>
           </button>
         </div>
 
         {/* Leaflet Container */}
         <div ref={mapContainerRef} className="w-full h-full z-10" />
 
-        {/* Loading Shimmer Overlay */}
+        {/* Subtle Inner Edge Vignette for seamless OLED blend */}
+        <div className="pointer-events-none absolute inset-0 z-[260] shadow-[inset_0_0_48px_rgba(0,0,0,0.55)]" />
+
+        {/* Loading Overlay */}
         {loading && (
           <div className="absolute inset-0 z-[360] bg-black/45 backdrop-blur-[2px] flex items-center justify-center pointer-events-none">
             <div className="px-4 py-2 rounded-full bg-card border border-border-active text-xs font-semibold text-accent-primary shadow-popover">
-              Aggiornamento mappa termica...
+              Aggiornamento mappa...
             </div>
           </div>
         )}
 
-        {/* Thermal Legend Pill (Bottom Left) */}
-        {!selectedMatch && (
-          <div className="absolute bottom-4 left-3 z-[350] bg-card/90 backdrop-blur-xl border border-white/10 rounded-2xl px-3.5 py-2.5 text-[11px] space-y-1.5 shadow-card pointer-events-auto">
+        {/* Unified Thermal Legend Pill */}
+        {!activeMatch && (
+          <div className="absolute bottom-4 left-3.5 z-[350] bg-[#0e1015]/85 backdrop-blur-2xl border border-white/10 rounded-2xl px-3.5 py-2.5 text-[11px] space-y-1.5 shadow-card pointer-events-auto">
             <div className="flex items-center justify-between gap-4 font-semibold text-white">
-              <span>{heatMode === 'score' ? 'Calore Match' : 'Densità Live'}</span>
-              <span className="text-text-muted">{matches.length} venue</span>
+              <span>Densità e affinità</span>
+              <span className="text-text-muted">{venueGroups.length} locali</span>
             </div>
-            <div className="w-36 h-2 rounded-full bg-gradient-to-r from-[#1e3a8a] via-[#6bb8d9] via-[#f59e0b] to-[#ef4444]" />
+            <div className="w-40 h-2 rounded-full bg-gradient-to-r from-[#38bdf8] via-[#6bb8d9] via-[#fbbf24] to-[#f43f5e]" />
             <div className="flex justify-between text-[10px] text-text-muted">
               <span>Bassa</span>
               <span>Media</span>
@@ -506,57 +559,91 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
           </div>
         )}
 
-        {/* Floating Bottom Event Sheet when Marker Clicked */}
-        {selectedMatch && (
-          <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[390px] z-[400] bg-card/95 backdrop-blur-2xl border border-white/15 rounded-2xl p-4 shadow-popover space-y-3">
+        {/* Floating Bottom Event Sheet when a Venue Pin is clicked */}
+        {selectedVenue && activeMatch && (
+          <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:right-auto sm:w-[400px] z-[400] bg-[#101216]/92 backdrop-blur-2xl border border-white/15 rounded-2xl p-4 shadow-popover space-y-3 overflow-hidden">
+            {/* Multi-concert venue switcher when the venue hosts more than 1 show */}
+            {selectedVenue.matches.length > 1 && (
+              <div className="flex items-center justify-between pb-2 border-b border-white/10 text-[11px]">
+                <span className="font-semibold text-accent-primary">
+                  {selectedVenue.matches.length} concerti in questo locale
+                </span>
+                <div className="flex items-center space-x-1.5">
+                  <button
+                    onClick={() =>
+                      setVenueSlideIndex(
+                        (i) => (i - 1 + selectedVenue.matches.length) % selectedVenue.matches.length
+                      )
+                    }
+                    className="p-1 rounded-full bg-white/10 hover:bg-white/20 text-white"
+                    aria-label="Concerto precedente"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="font-mono text-text-secondary">
+                    {venueSlideIndex + 1}/{selectedVenue.matches.length}
+                  </span>
+                  <button
+                    onClick={() =>
+                      setVenueSlideIndex((i) => (i + 1) % selectedVenue.matches.length)
+                    }
+                    className="p-1 rounded-full bg-white/10 hover:bg-white/20 text-white"
+                    aria-label="Concerto successivo"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center space-x-3 min-w-0">
                 <img
                   src={
-                    selectedMatch.event.imageUrl ||
+                    activeMatch.event.imageUrl ||
                     'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800&q=80'
                   }
-                  alt={selectedMatch.event.name}
+                  alt={activeMatch.event.name}
                   referrerPolicy="no-referrer"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src =
                       'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800&q=80';
                   }}
-                  className="w-14 h-14 rounded-xl object-cover flex-shrink-0 bg-card-subtle"
+                  className="w-14 h-14 rounded-xl object-cover flex-shrink-0 bg-card-subtle ring-1 ring-white/10"
                 />
                 <div className="min-w-0">
                   <div className="flex items-center space-x-2 mb-0.5">
                     <span className="px-2 py-0.5 rounded-full bg-accent-primary text-on-accent text-[11px] font-extrabold">
-                      {selectedMatch.score}/100
+                      {activeMatch.score}% per te
                     </span>
                     <span className="text-[11px] text-text-muted flex items-center space-x-1">
                       <MapPin className="w-3 h-3 text-accent-primary" />
-                      <span>{selectedMatch.distanceKm} km</span>
+                      <span>{activeMatch.distanceKm} km</span>
                     </span>
                   </div>
                   <h4 className="text-sm font-bold text-white truncate">
-                    {selectedMatch.event.name}
+                    {activeMatch.event.name}
                   </h4>
                   <p className="text-xs text-text-secondary truncate">
-                    {selectedMatch.event.venue.name}, {selectedMatch.event.venue.city}
+                    {activeMatch.event.venue.name}, {activeMatch.event.venue.city}
                   </p>
                 </div>
               </div>
 
               <button
-                onClick={() => setSelectedMatchId(null)}
-                className="p-1 rounded-full bg-card-subtle text-text-muted hover:text-white flex-shrink-0"
+                onClick={() => setSelectedVenueKey(null)}
+                className="p-1.5 rounded-full bg-white/10 text-text-secondary hover:text-white flex-shrink-0"
                 aria-label="Chiudi anteprima"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-text-secondary">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-text-secondary">
               <span className="inline-flex items-center space-x-1">
                 <Calendar className="w-3.5 h-3.5 text-accent-primary" />
                 <span>
-                  {new Date(selectedMatch.event.startDateTime).toLocaleDateString('it-IT', {
+                  {new Date(activeMatch.event.startDateTime).toLocaleDateString('it-IT', {
                     day: 'numeric',
                     month: 'short',
                     hour: '2-digit',
@@ -565,48 +652,48 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
                 </span>
               </span>
               <span className="inline-flex items-center space-x-1">
-                {selectedMatch.event.venue.isOutdoor ? (
+                {activeMatch.event.venue.isOutdoor ? (
                   <>
                     <Sun className="w-3.5 h-3.5 text-accent-amber" />
-                    <span>Outdoor</span>
+                    <span>All'aperto</span>
                   </>
                 ) : (
                   <>
                     <ShieldCheck className="w-3.5 h-3.5 text-accent-primary" />
-                    <span>Indoor</span>
+                    <span>Al coperto</span>
                   </>
                 )}
               </span>
             </div>
 
-            <p className="text-xs text-text-secondary line-clamp-2 bg-card-subtle rounded-xl px-3 py-2">
-              {selectedMatch.naturalLanguageReason}
+            <p className="text-xs text-text-secondary line-clamp-2 bg-white/5 rounded-xl px-3 py-2">
+              {activeMatch.naturalLanguageReason}
             </p>
 
             <div className="flex items-center justify-between gap-2 pt-1">
               <button
-                onClick={() => onToggleFavorite(selectedMatch)}
+                onClick={() => onToggleFavorite(activeMatch)}
                 className={`p-2 rounded-full border transition-colors ${
-                  isFavorite(selectedMatch.event.id)
+                  isFavorite(activeMatch.event.id)
                     ? 'bg-accent-rose border-accent-rose text-white'
                     : 'bg-card-subtle border-border-subtle text-white hover:border-border-active'
                 }`}
-                aria-label="Preferito"
+                aria-label="Salva nei preferiti"
               >
                 <Heart
-                  className={`w-4 h-4 ${isFavorite(selectedMatch.event.id) ? 'fill-current' : ''}`}
+                  className={`w-4 h-4 ${isFavorite(activeMatch.event.id) ? 'fill-current' : ''}`}
                 />
               </button>
 
               <div className="flex items-center space-x-2">
                 <button
-                  onClick={() => onSelectEvent(selectedMatch)}
+                  onClick={() => onSelectEvent(activeMatch)}
                   className="px-3.5 py-1.5 rounded-full bg-card-subtle hover:bg-[#25282e] border border-border-subtle text-xs font-semibold text-white"
                 >
                   Dettagli
                 </button>
                 <a
-                  href={selectedMatch.event.ticketUrl}
+                  href={activeMatch.event.ticketUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center space-x-1 px-4 py-1.5 rounded-full bg-accent-primary hover:bg-accent-primary-hover text-on-accent font-bold text-xs"
