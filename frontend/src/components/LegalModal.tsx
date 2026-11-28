@@ -159,7 +159,6 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <ul className="space-y-2 list-disc list-inside text-xs sm:text-sm">
                 <li>EventSpot non effettua vendita diretta di biglietti né gestisce transazioni di pagamento: i link di acquisto reindirizzano verso le piattaforme ufficiali e le biglietterie collegate.</li>
                 <li>I dati musicali di sessione appartengono a Spotify Web API e restano limitati all'ascolto recente.</li>
-                <li>I dati cartografici della mappa utilizzano Esri World Dark Gray & OpenStreetMap.</li>
                 <li>I dati meteorologici in tempo reale sono forniti da Open-Meteo API.</li>
               </ul>
             </div>

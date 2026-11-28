@@ -1,7 +1,7 @@
 import React from 'react';
-import { Sparkles, Flame, Heart, User } from 'lucide-react';
+import { Sparkles, Heart, User } from 'lucide-react';
 
-export type AppTab = 'matches' | 'map' | 'favorites' | 'account';
+export type AppTab = 'matches' | 'favorites' | 'account';
 
 interface IPhoneTabBarProps {
   activeTab: AppTab;
@@ -24,7 +24,6 @@ export const IPhoneTabBar: React.FC<IPhoneTabBarProps> = ({
     dot?: boolean;
   }> = [
     { id: 'matches', label: 'Per te', icon: Sparkles },
-    { id: 'map', label: 'Mappa', icon: Flame },
     {
       id: 'favorites',
       label: 'Preferiti',
@@ -41,13 +40,13 @@ export const IPhoneTabBar: React.FC<IPhoneTabBarProps> = ({
 
   return (
     <div
-      className="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-[440px]"
+      className="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-[360px]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <nav
         role="tablist"
         aria-label="Menu principale stile iOS"
-        className="grid grid-cols-4 gap-1 p-1.5 rounded-[30px] bg-[#121316]/88 backdrop-blur-2xl border border-white/10 shadow-[0_16px_42px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)]"
+        className="grid grid-cols-3 gap-1 p-1.5 rounded-[30px] bg-[#121316]/88 backdrop-blur-2xl border border-white/10 shadow-[0_16px_42px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)]"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;

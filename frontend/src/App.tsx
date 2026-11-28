@@ -5,7 +5,6 @@ import { IPhoneTabBar, AppTab } from './components/IPhoneTabBar.js';
 import { ContextRibbon } from './components/ContextRibbon.js';
 import { FilterControls } from './components/FilterControls.js';
 import { EventCard } from './components/EventCard.js';
-import { EventHeatmapView } from './components/EventHeatmapView.js';
 import { FavoritesView } from './components/FavoritesView.js';
 import { AccountView } from './components/AccountView.js';
 import { EventDetailModal } from './components/EventDetailModal.js';
@@ -145,7 +144,6 @@ export function App() {
             <ContextRibbon
               data={matchesData}
               loading={loading}
-              onOpenHeatmap={() => setActiveTab('map')}
             />
 
             <FilterControls
@@ -238,18 +236,6 @@ export function App() {
               ) : null}
             </section>
           </>
-        )}
-
-        {activeTab === 'map' && (
-          <EventHeatmapView
-            matches={matchesData?.matches || []}
-            filters={filters}
-            loading={loading}
-            isFavorite={isFavorite}
-            onToggleFavorite={(m) => toggleFavorite(m.event)}
-            onSelectEvent={(m) => setSelectedEvent(m)}
-            onChangeLocation={(lat, lon) => handleFilterChange({ lat, lon }, true)}
-          />
         )}
 
         {activeTab === 'favorites' && (

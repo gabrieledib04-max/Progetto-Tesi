@@ -6,20 +6,17 @@ import {
   Radio,
   Zap,
   Compass,
-  Flame,
 } from 'lucide-react';
 import { MatchesResponse } from '@eventspot/shared';
 
 interface ContextRibbonProps {
   data?: MatchesResponse | null;
   loading: boolean;
-  onOpenHeatmap?: () => void;
 }
 
 export const ContextRibbon: React.FC<ContextRibbonProps> = ({
   data,
   loading,
-  onOpenHeatmap,
 }) => {
   if (loading && !data) {
     return (
@@ -127,32 +124,19 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
             </div>
           </div>
 
-          {/* Spatial Scope + Map shortcut */}
-          <div className="col-span-2 sm:col-span-1 bg-card-subtle border border-border-subtle rounded-xl p-2.5 flex items-center justify-between space-x-2">
-            <div className="flex items-center space-x-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-accent-emerald/15 text-accent-emerald flex items-center justify-center flex-shrink-0">
-                <Compass className="w-4 h-4" />
+          {/* Spatial Scope */}
+          <div className="col-span-2 sm:col-span-1 bg-card-subtle border border-border-subtle rounded-xl p-2.5 flex items-center space-x-2.5">
+            <div className="w-8 h-8 rounded-lg bg-accent-emerald/15 text-accent-emerald flex items-center justify-center flex-shrink-0">
+              <Compass className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="font-semibold text-white truncate">
+                Raggio {data.meta.searchContext.radiusKm} km
               </div>
-              <div className="min-w-0">
-                <div className="font-semibold text-white truncate">
-                  Raggio {data.meta.searchContext.radiusKm} km
-                </div>
-                <div className="text-text-muted truncate">
-                  {data.meta.searchContext.lat.toFixed(2)}, {data.meta.searchContext.lon.toFixed(2)}
-                </div>
+              <div className="text-text-muted truncate">
+                {data.meta.searchContext.lat.toFixed(2)}, {data.meta.searchContext.lon.toFixed(2)}
               </div>
             </div>
-
-            {onOpenHeatmap && (
-              <button
-                onClick={onOpenHeatmap}
-                className="p-2 rounded-lg bg-accent-primary/15 hover:bg-accent-primary text-accent-primary hover:text-on-accent transition-colors flex-shrink-0"
-                title="Vedi sulla mappa"
-                aria-label="Vedi sulla mappa"
-              >
-                <Flame className="w-4 h-4" />
-              </button>
-            )}
           </div>
         </div>
       </div>
