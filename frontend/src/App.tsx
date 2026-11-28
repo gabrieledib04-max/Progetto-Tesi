@@ -78,18 +78,6 @@ export function App() {
     window.location.href = '/v1/auth/login';
   };
 
-  const handleMockLogin = async () => {
-    try {
-      setLoading(true);
-      await apiClient.mockLogin();
-      await checkSession();
-      await loadMatches(filters);
-    } catch (err: any) {
-      setError(err.message);
-      setLoading(false);
-    }
-  };
-
   const handleLogout = async () => {
     try {
       await apiClient.logout();
@@ -151,7 +139,6 @@ export function App() {
             <HeroBanner
               isAuthenticated={session.authenticated}
               onSpotifyLogin={handleSpotifyLogin}
-              onMockLogin={handleMockLogin}
               loading={loading}
             />
 
@@ -280,7 +267,6 @@ export function App() {
             filters={filters}
             loading={loading}
             onSpotifyLogin={handleSpotifyLogin}
-            onMockLogin={handleMockLogin}
             onLogout={handleLogout}
             onDeleteAccount={handleDeleteAccount}
             onOpenPrivacyTab={() => handleOpenLegal('architecture')}

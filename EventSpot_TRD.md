@@ -180,7 +180,7 @@ Tutte le informative legali e sulla trasparenza sono spostate nell'area **footer
 ### 4.4 Architettura della Mappa Termica (`FR-12`, `US-11`)
 
 La vista `Mappa` (`EventHeatmapView.tsx`) rende una mappa geospaziale interattiva basata su **Leaflet** senza dipendere da API proprietarie a pagamento:
-* **Base Layer Cartografico:** Tile raster in tema scuro *CartoDB DarkMatter* (`basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png`), coerenti con lo sfondo `#000000`.
+* **Base Layer Cartografico:** Tile raster in tema scuro *Esri World Dark Gray Canvas* (nessuna API key richiesta, con fallback opzionale MapTiler), coerenti con lo sfondo `#000000`.
 * **Layer Termico Custom (`CanvasHeatmapLayer` su HTML5 `<canvas>`):**
   - Estende `L.Layer` sincronizzandosi con gli eventi `move`, `zoom`, `resize` della mappa e scalando al `devicePixelRatio` del display.
   - Per ciascun evento $e \in E_{\text{ranked}}$, proietta $(\text{lat}_e, \text{lon}_e)$ in coordinate viewport $(x_e, y_e)$ e disegna un gradiente radiale gaussiano con intensità:

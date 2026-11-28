@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Music,
-  Sparkles,
   LogOut,
   Trash2,
   ShieldCheck,
@@ -18,7 +17,6 @@ interface AccountViewProps {
   filters: SearchFilters;
   loading: boolean;
   onSpotifyLogin: () => void;
-  onMockLogin: () => void;
   onLogout: () => void;
   onDeleteAccount: () => void;
   onOpenPrivacyTab: () => void;
@@ -30,7 +28,6 @@ export const AccountView: React.FC<AccountViewProps> = ({
   filters,
   loading,
   onSpotifyLogin,
-  onMockLogin,
   onLogout,
   onDeleteAccount,
   onOpenPrivacyTab,
@@ -79,14 +76,6 @@ export const AccountView: React.FC<AccountViewProps> = ({
                 <Music className="w-4 h-4 stroke-[2.5]" />
                 <span>Connetti Spotify</span>
               </button>
-              <button
-                onClick={onMockLogin}
-                disabled={loading}
-                className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-full bg-card-subtle hover:bg-[#25282e] border border-border-active text-white font-semibold text-xs disabled:opacity-50"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-accent-primary" />
-                <span>Demo 1-Click</span>
-              </button>
             </div>
           )}
         </div>
@@ -100,7 +89,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
                   <span>Identificativo pseudonimizzato</span>
                 </span>
                 <p className="font-mono text-white font-semibold truncate">
-                  {session.userHash || 'mock_session_hash'}
+                  {session.userHash || 'session_hash'}
                 </p>
               </div>
 
@@ -178,7 +167,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
           </div>
         ) : (
           <p className="text-xs text-text-muted leading-relaxed">
-            Nessun vettore di generi attivo in questa sessione. Connetti Spotify o attiva la Demo 1-Click per popolare la sessione recente.
+            Nessun vettore di generi attivo in questa sessione. Connetti Spotify per popolare la sessione recente.
           </p>
         )}
 

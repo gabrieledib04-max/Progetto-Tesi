@@ -69,6 +69,7 @@ class ThermalCanvasLayer extends L.Layer {
     canvas.style.position = 'absolute';
     canvas.style.pointerEvents = 'none';
     canvas.style.zIndex = '250';
+    canvas.style.opacity = '0.84';
     this.canvas = canvas;
 
     map.getPanes().overlayPane.appendChild(canvas);
@@ -129,11 +130,13 @@ class ThermalCanvasLayer extends L.Layer {
         continue;
       }
 
-      const alpha = Math.max(0.22, Math.min(0.95, pt.intensity));
+      const alpha = Math.max(0.20, Math.min(0.88, pt.intensity));
       const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
-      grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
-      grad.addColorStop(0.45, `rgba(255, 255, 255, ${alpha * 0.48})`);
-      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      grad.addColorStop(0.0, `rgba(255, 255, 255, ${alpha})`);
+      grad.addColorStop(0.28, `rgba(255, 255, 255, ${alpha * 0.68})`);
+      grad.addColorStop(0.55, `rgba(255, 255, 255, ${alpha * 0.30})`);
+      grad.addColorStop(0.82, `rgba(255, 255, 255, ${alpha * 0.08})`);
+      grad.addColorStop(1.0, 'rgba(255, 255, 255, 0)');
 
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -203,15 +206,30 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
     [matches, selectedMatchId]
   );
 
-  // Compute heat points according to selected mode
+  // Compute aggregated heat points by venue so multiple shows at the same club form natural gradients
   const heatPoints = useMemo<HeatPoint[]>(() => {
-    return matches
-      .filter((m) => m.event.venue.lat !== 0 && m.event.venue.lon !== 0)
-      .map((m) => ({
-        lat: m.event.venue.lat,
-        lon: m.event.venue.lon,
-        intensity: heatMode === 'score' ? Math.max(0.25, m.score / 100) : 0.65,
-      }));
+    const venueGroups = new Map<string, { lat: number; lon: number; maxScore: number; count: number }>();
+    for (const m of matches) {
+      const { lat, lon } = m.event.venue;
+      if (!lat || !lon) continue;
+      const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+      const prev = venueGroups.get(key);
+      if (!prev) {
+        venueGroups.set(key, { lat, lon, maxScore: m.score, count: 1 });
+      } else {
+        prev.maxScore = Math.max(prev.maxScore, m.score);
+        prev.count += 1;
+      }
+    }
+
+    return Array.from(venueGroups.values()).map((g) => ({
+      lat: g.lat,
+      lon: g.lon,
+      intensity:
+        heatMode === 'score'
+          ? Math.max(0.28, g.maxScore / 100)
+          : Math.min(0.88, 0.36 + Math.log2(g.count + 1) * 0.22),
+    }));
   }, [matches, heatMode]);
 
   // Initialize Leaflet Map once
@@ -227,18 +245,31 @@ export const EventHeatmapView: React.FC<EventHeatmapViewProps> = ({
 
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
-    // Dark OLED tiles: optional MapTiler Dark if VITE_MAPTILER_API_KEY is set, otherwise free CartoDB DarkMatter (no key needed)
+    // Dark OLED basemap: optional MapTiler Dark, otherwise free Esri World Dark Gray Canvas (zero API key required!)
     const mapTilerKey = import.meta.env.VITE_MAPTILER_API_KEY as string | undefined;
-    const tileUrl =
-      mapTilerKey && !mapTilerKey.startsWith('your_')
-        ? `https://api.maptiler.com/maps/dataviz-dark/256/{z}/{x}/{y}.png?key=${mapTilerKey}`
-        : 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-
-    L.tileLayer(tileUrl, {
-      subdomains: 'abcd',
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-    }).addTo(map);
+    if (mapTilerKey && !mapTilerKey.startsWith('your_')) {
+      L.tileLayer(`https://api.maptiler.com/maps/dataviz-dark/256/{z}/{x}/{y}.png?key=${mapTilerKey}`, {
+        maxZoom: 19,
+        attribution: '&copy; MapTiler &copy; OpenStreetMap',
+      }).addTo(map);
+    } else {
+      L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+        {
+          maxNativeZoom: 16,
+          maxZoom: 18,
+          attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
+        }
+      ).addTo(map);
+      L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+        {
+          maxNativeZoom: 16,
+          maxZoom: 18,
+          pane: 'overlayPane',
+        }
+      ).addTo(map);
+    }
 
     const resizeTimer = window.setTimeout(() => {
       map.invalidateSize();

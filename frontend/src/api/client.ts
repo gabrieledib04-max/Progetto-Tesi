@@ -38,20 +38,6 @@ export const apiClient = {
   },
 
   /**
-   * One-click mock login for immediate local testing & thesis defense
-   */
-  async mockLogin(): Promise<{ success: boolean; userHash: string }> {
-    const res = await fetch(`${API_BASE}/auth/mock-login`, {
-      method: 'POST',
-      credentials: 'include',
-    });
-    if (!res.ok) {
-      throw new Error(`Mock login failed: ${res.statusText}`);
-    }
-    return await res.json();
-  },
-
-  /**
    * Standard logout
    */
   async logout(): Promise<void> {
