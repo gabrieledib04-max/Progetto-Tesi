@@ -44,9 +44,8 @@ export const IPhoneTabBar: React.FC<IPhoneTabBarProps> = ({
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <nav
-        role="tablist"
-        aria-label="Menu principale stile iOS"
-        className="grid grid-cols-3 gap-1 p-1.5 rounded-[30px] bg-[#121316]/88 backdrop-blur-2xl border border-white/10 shadow-[0_16px_42px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)]"
+        aria-label="Navigazione principale"
+        className="grid grid-cols-3 gap-1 p-1.5 rounded-[30px] bg-[#121316]/[0.92] backdrop-blur-2xl border border-white/10 shadow-[0_16px_42px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)]"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -55,8 +54,7 @@ export const IPhoneTabBar: React.FC<IPhoneTabBarProps> = ({
           return (
             <button
               key={tab.id}
-              role="tab"
-              aria-selected={isActive}
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => onTabChange(tab.id)}
               className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-[24px] active:scale-95 transition-transform transition-colors ${
                 isActive

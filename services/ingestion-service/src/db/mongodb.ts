@@ -105,7 +105,7 @@ export async function connectIngestionDatabase(): Promise<boolean> {
     });
     isConnected = true;
     isInMemory = false;
-    console.log(`[ingestion-service] Connected to MongoDB at ${config.mongodbUri}`);
+    console.log('[ingestion-service] Connected to MongoDB');
     return true;
   } catch (err: any) {
     console.warn(`[ingestion-service] MongoDB connection failed (${err.message}). Using In-Memory Ingestion Store.`);

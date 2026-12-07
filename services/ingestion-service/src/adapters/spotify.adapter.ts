@@ -31,7 +31,7 @@ export class SpotifyAdapter {
         return {
           sessionTags: cached.tags,
           sessionArtists: cached.artistNames,
-          isSessionEmpty: cached.tags.length === 0,
+          isSessionEmpty: cached.tags.length === 0 && cached.artistNames.length === 0,
         };
       }
     }

@@ -37,7 +37,7 @@ export function generateExplanation(
       }
     }
   } else if (context.isSessionEmpty) {
-    reasons.push('Selezionato in base alla vicinanza e popolarità locale');
+    reasons.push('Selezionato in base alla vicinanza e data del concerto');
   }
 
   // 2. Spatial Reason
@@ -51,19 +51,19 @@ export function generateExplanation(
 
   // 3. Temporal Reason
   const eventDate = new Date(event.startDateTime);
-  const diffDays = Math.max(0, (eventDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
-  if (diffDays <= 4) {
-    reasons.push('Concerto in programma questo weekend');
-  } else if (diffDays <= 14) {
+  const diffDays = (eventDate.getTime() - Date.now()) / 86400000;
+  if (diffDays >= 0 && diffDays <= 4) {
+    reasons.push('Concerto in programma nei prossimi quattro giorni');
+  } else if (diffDays > 4 && diffDays <= 14) {
     reasons.push('Data imminente nelle prossime due settimane');
   }
 
   // 4. Weather Reason
   if (context.weather.isAvailable) {
     if (context.weather.isAdverse && !event.venue.isOutdoor) {
-      reasons.push(`Venue al coperto (${event.venue.name}), protetta dal meteo previsto`);
+      reasons.push(`Venue al coperto (${event.venue.name}), adatta al meteo attuale`);
     } else if (!context.weather.isAdverse && event.venue.isOutdoor) {
-      reasons.push(`Live all'aperto con meteo favorevole previsto`);
+      reasons.push(`Live all'aperto compatibile con il meteo attuale`);
     }
   }
 

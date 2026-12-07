@@ -21,8 +21,8 @@ export const matchesRoutes: FastifyPluginAsync = async (app) => {
           lat: { type: 'number', minimum: -90, maximum: 90 },
           lon: { type: 'number', minimum: -180, maximum: 180 },
           radiusKm: { type: 'integer', minimum: 10, maximum: 200, default: 50 },
-          dateFrom: { type: 'string' },
-          dateTo: { type: 'string' },
+          dateFrom: { type: 'string', format: 'date-time' },
+          dateTo: { type: 'string', format: 'date-time' },
           maxPrice: { type: 'number', minimum: 0 },
           includeUnpriced: { type: 'boolean', default: true },
           sortBy: {
@@ -51,6 +51,17 @@ export const matchesRoutes: FastifyPluginAsync = async (app) => {
     const radiusKm = Number(query.radiusKm) || 50;
     const sortBy = query.sortBy || 'relevance';
     const includeUnpriced = query.includeUnpriced !== false;
+
+    const dayMs = 86400000;
+    const from = query.dateFrom ? Date.parse(query.dateFrom) : startTime;
+    const to = query.dateTo ? Date.parse(query.dateTo) : from + 30 * dayMs;
+    if (to < from || to - from > 90 * dayMs) {
+      throw Object.assign(new Error('Seleziona un intervallo valido di massimo 90 giorni.'), {
+        statusCode: 422, code: 'VALIDATION_ERROR',
+      });
+    }
+    const dateFrom = new Date(from).toISOString();
+    const dateTo = new Date(to).toISOString();
 
     // 1. Resolve session if cookie present
     const cookieVal = req.cookies['eventspot_session'];
@@ -100,8 +111,8 @@ export const matchesRoutes: FastifyPluginAsync = async (app) => {
       lat: lat.toString(),
       lon: lon.toString(),
       radiusKm: radiusKm.toString(),
-      ...(query.dateFrom ? { dateFrom: query.dateFrom } : {}),
-      ...(query.dateTo ? { dateTo: query.dateTo } : {}),
+      dateFrom,
+      dateTo,
     });
 
     const eventsRes = await fetch(
@@ -128,6 +139,7 @@ export const matchesRoutes: FastifyPluginAsync = async (app) => {
       },
       body: JSON.stringify({
         context: contextVector,
+        radiusKm,
         events: candidateEvents,
         sortBy,
       }),
@@ -155,17 +167,17 @@ export const matchesRoutes: FastifyPluginAsync = async (app) => {
           lat,
           lon,
           radiusKm,
-          dateFrom: query.dateFrom || new Date().toISOString(),
-          dateTo: query.dateTo || new Date(Date.now() + 30 * 86400000).toISOString(),
+          dateFrom,
+          dateTo,
           maxPrice: query.maxPrice,
         },
       },
       contextSummary: {
         sessionTags: contextVector.sessionTags || [],
         weather: {
-          tempC: contextVector.weather?.tempC || 18,
+          tempC: contextVector.weather?.isAvailable ? contextVector.weather.tempC : null,
           isAdverse: Boolean(contextVector.weather?.isAdverse),
-          description: contextVector.weather?.isAdverse ? 'Condizioni avverse' : 'Meteo favorevole',
+          description: !contextVector.weather?.isAvailable ? 'Meteo non disponibile' : contextVector.weather.isAdverse ? 'Condizioni avverse' : 'Meteo favorevole',
         },
         timeSlot: contextVector.timeSlot || {
           dayOfWeek: new Date().getDay(),
@@ -240,10 +252,10 @@ export const matchesRoutes: FastifyPluginAsync = async (app) => {
     });
 
     if (res.status === 404) {
-      reply.status(404);
-      throw new Error(`Event ${eventId} not found`);
+      throw Object.assign(new Error('Evento non trovato'), { statusCode: 404 });
     }
 
+    if (!res.ok) throw Object.assign(new Error('Catalogo eventi non disponibile'), { statusCode: 502 });
     const event = await res.json();
     return reply.send({ success: true, event });
   });

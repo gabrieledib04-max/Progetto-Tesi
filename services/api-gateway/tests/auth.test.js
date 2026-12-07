@@ -102,6 +102,8 @@ async function testGateway() {
   if (invalidRes.statusCode !== 422) {
     throw new Error(`Expected 422 for invalid query params, got ${invalidRes.statusCode}`);
   }
+  const reversed = await app.inject({ method: 'GET', url: '/v1/matches?lat=45&lon=9&dateFrom=2026-12-10T00:00:00Z&dateTo=2026-12-09T00:00:00Z' });
+  if (reversed.statusCode !== 422) throw new Error('Invalid date interval was accepted');
   const problem = JSON.parse(invalidRes.payload);
   if (problem.errorCode !== 'VALIDATION_ERROR' || !problem.correlationId) {
     throw new Error(`Invalid RFC 9457 format: ${JSON.stringify(problem)}`);

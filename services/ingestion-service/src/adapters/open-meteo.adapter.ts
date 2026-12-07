@@ -55,9 +55,10 @@ export class OpenMeteoAdapter {
 
       const data = (await res.json()) as any;
       const current = data.current || {};
-      const wmoCode = Number(current.weather_code) || 0;
-      const precipMm = Number(current.precipitation) || 0;
-      const tempC = Number(current.temperature_2m) || 18;
+      const { weather_code: wmoCode, precipitation: precipMm, temperature_2m: tempC } = current;
+      if (![wmoCode, precipMm, tempC].every(Number.isFinite)) {
+        throw new Error('Dati meteo incompleti');
+      }
 
       // WMO Weather interpretation codes:
       // 51-67: Drizzle & Rain

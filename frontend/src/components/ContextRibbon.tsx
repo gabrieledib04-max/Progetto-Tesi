@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  CloudOff,
   CloudRain,
   Sun,
   Clock,
@@ -92,7 +93,9 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
                   : 'bg-accent-primary/15 text-accent-primary'
               }`}
             >
-              {weather.isAdverse ? (
+              {weather.tempC === null ? (
+                <CloudOff className="w-4 h-4" />
+              ) : weather.isAdverse ? (
                 <CloudRain className="w-4 h-4" />
               ) : (
                 <Sun className="w-4 h-4" />
@@ -100,10 +103,10 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
             </div>
             <div className="min-w-0">
               <div className="font-semibold text-white truncate">
-                {weather.tempC}°C {weather.description}
+                {weather.tempC === null ? 'Non disponibile' : `${weather.tempC} °C`}
               </div>
               <div className="text-text-muted truncate">
-                {weather.isAdverse ? 'Pioggia o vento' : 'Meteo favorevole'}
+                {weather.tempC === null ? 'Meteo attuale' : weather.description}
               </div>
             </div>
           </div>
@@ -141,6 +144,10 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
         </div>
       </div>
 
+      {data.meta.isEventsCacheStale && (
+        <p role="status" className="mt-3 text-sm text-accent-amber">Catalogo in cache. Orari e disponibilità potrebbero essere cambiati.</p>
+      )}
+
       {/* Musical Footprint */}
       <div className="mt-4 pt-3.5 border-t border-border-subtle flex flex-wrap items-center gap-2">
         <span className="text-xs text-text-muted flex items-center space-x-1.5 font-medium mr-1">
@@ -159,7 +166,7 @@ export const ContextRibbon: React.FC<ContextRibbonProps> = ({
           ))
         ) : (
           <span className="text-xs text-text-muted">
-            Accedi con Spotify per ordinare i concerti in base alla musica che stai ascoltando.
+            Nessun genere recente disponibile. Gli eventi sono ordinati usando il contesto locale.
           </span>
         )}
       </div>

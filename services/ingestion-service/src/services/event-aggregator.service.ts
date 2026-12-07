@@ -1,5 +1,6 @@
 import { NormalizedEvent, TTL_SECONDS } from '@eventspot/shared';
-import { encodeGeohash, bucketRadius } from '../utils/geohash.js';
+import { createHash } from 'node:crypto';
+import { encodeGeohash } from '../utils/geohash.js';
 import { SingleFlight } from '../utils/single-flight.js';
 import {
   EventsCacheModel,
@@ -49,14 +50,20 @@ export class EventAggregatorService {
     dateFrom?: string;
     dateTo?: string;
   }): Promise<SearchEventsResult> {
-    const geohash5 = encodeGeohash(params.lat, params.lon, 5);
-    const radiusBucket = bucketRadius(params.radiusKm);
+    const area = createHash('sha256').update(`${params.lat},${params.lon}`).digest('hex');
     const dateFrom = params.dateFrom || new Date().toISOString();
     const dateTo = params.dateTo || new Date(Date.now() + 30 * 86400000).toISOString();
 
     const dateFromDay = dateFrom.split('T')[0];
     const dateToDay = dateTo.split('T')[0];
-    const cacheKey = `${geohash5}:${radiusBucket}:${dateFromDay}:${dateToDay}`;
+    const catalog = config.mockExternalProviders ? 'demo' : 'live';
+    const cacheKey = `${catalog}:${area}:${params.radiusKm}:${dateFromDay}:${dateToDay}`;
+    const from = Date.parse(dateFrom);
+    const to = Date.parse(dateTo);
+    const inWindow = (event: NormalizedEvent) => {
+      const start = Date.parse(event.startDateTime);
+      return start >= from && start <= to;
+    };
 
     // 1. Check Cache
     const cached = await this.getCachedEvents(cacheKey);
@@ -64,7 +71,7 @@ export class EventAggregatorService {
 
     if (cached && now <= new Date(cached.freshUntil).getTime()) {
       return {
-        events: cached.events,
+        events: cached.events.filter(inWindow),
         isStale: false,
         cacheHit: true,
         sourcesUsed: ['cache'],
@@ -72,13 +79,13 @@ export class EventAggregatorService {
     }
 
     // 2. Single-Flight Multi-Provider Fetch
-    return this.singleFlight.do(cacheKey, async () => {
+    const result = await this.singleFlight.do(cacheKey, async () => {
       const query: EventSearchQuery = {
         lat: params.lat,
         lon: params.lon,
         radiusKm: params.radiusKm,
-        dateFrom,
-        dateTo,
+        dateFrom: `${dateFromDay}T00:00:00.000Z`,
+        dateTo: `${dateToDay}T23:59:59.999Z`,
       };
 
       try {
@@ -88,7 +95,7 @@ export class EventAggregatorService {
         if (config.mockExternalProviders) {
           // Include local organizer events even in mock mode
           const orgEvents = await organizerEventsAdapter.fetchEvents(query);
-          collected.push(...orgEvents, ...this.filterMockEvents(query));
+          collected.push(...orgEvents, ...MOCK_NORMALIZED_EVENTS);
           sourcesUsed.push('organizer_portal', 'mock');
         } else {
           const enabled = this.adapters.filter((a) => a.isEnabled());
@@ -117,14 +124,12 @@ export class EventAggregatorService {
             throw new Error('All configured external event providers failed');
           }
 
-          // Graceful demo fallback while Ticketmaster key is pending and no real events matched locally
-          if (!ticketmasterAdapter.isEnabled() && collected.length === 0) {
-            collected.push(...this.filterMockEvents(query));
-            sourcesUsed.push('mock_fallback');
-          }
         }
 
-        const deduplicated = this.deduplicateEvents(collected);
+        const nearby = collected.filter(event =>
+          calculateHaversineKm(query.lat, query.lon, event.venue.lat, event.venue.lon) <= query.radiusKm
+        );
+        const deduplicated = this.deduplicateEvents(nearby);
         const enriched = await enrichEventCovers(deduplicated, !config.mockExternalProviders);
 
         await this.saveCachedEvents(cacheKey, enriched);
@@ -148,6 +153,7 @@ export class EventAggregatorService {
         throw new Error(`Event providers unavailable: ${err.message}`);
       }
     });
+    return { ...result, events: result.events.filter(inWindow) };
   }
 
   /**
@@ -157,18 +163,24 @@ export class EventAggregatorService {
     const orgEvent = await organizerEventsAdapter.getEventById(eventId);
     if (orgEvent) return orgEvent;
 
-    const mock = MOCK_NORMALIZED_EVENTS.find((e) => e.id === eventId);
-    if (mock) return mock;
+    if (config.mockExternalProviders) {
+      const mock = MOCK_NORMALIZED_EVENTS.find((e) => e.id === eventId);
+      if (mock) return mock;
+    }
 
     if (isIngestionDbInMemory()) {
-      for (const entry of inMemoryIngestionStore.events.values()) {
+      for (const [key, entry] of inMemoryIngestionStore.events) {
+        if (!key.startsWith(config.mockExternalProviders ? 'demo:' : 'live:')) continue;
         const found = entry.events.find((e) => e.id === eventId);
         if (found) return found;
       }
       return null;
     }
 
-    const doc = (await EventsCacheModel.findOne({ 'events.id': eventId }).lean()) as any;
+    const doc = (await EventsCacheModel.findOne({
+      cacheKey: config.mockExternalProviders ? /^demo:/ : /^live:/,
+      'events.id': eventId,
+    }).lean()) as any;
     if (doc) {
       const found = (doc.events as NormalizedEvent[]).find((e) => e.id === eventId);
       if (found) return found;
@@ -218,13 +230,6 @@ export class EventAggregatorService {
     }
 
     return Array.from(map.values());
-  }
-
-  private filterMockEvents(query: EventSearchQuery): NormalizedEvent[] {
-    return MOCK_NORMALIZED_EVENTS.filter((e) => {
-      const d = calculateHaversineKm(query.lat, query.lon, e.venue.lat, e.venue.lon);
-      return d <= query.radiusKm * 1.5;
-    });
   }
 
   private async getCachedEvents(cacheKey: string): Promise<any | null> {

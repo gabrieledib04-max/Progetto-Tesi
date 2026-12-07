@@ -104,7 +104,7 @@ export interface MatchesResponse {
   contextSummary: {
     sessionTags: SessionTag[];
     weather: {
-      tempC: number;
+      tempC: number | null;
       isAdverse: boolean;
       description: string;
     };

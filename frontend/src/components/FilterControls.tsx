@@ -86,6 +86,7 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
               return (
                 <button
                   key={city.name}
+                  aria-pressed={isSelected}
                   type="button"
                   onClick={() => onChange({ lat: city.lat, lon: city.lon }, true)}
                   className={`px-3 py-1.5 rounded-full font-medium transition-colors ${
@@ -137,6 +138,7 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
           {/* Toggle Expand Details */}
           <button
             type="button"
+            aria-expanded={isExpanded}
             onClick={() => setIsExpanded(!isExpanded)}
             className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full border text-xs font-medium transition-colors ${
               isExpanded
@@ -179,6 +181,7 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
               <span className="font-bold text-white">{filters.radiusKm} km</span>
             </div>
             <input
+              aria-label="Raggio di ricerca in chilometri"
               type="range"
               min="10"
               max="200"
@@ -210,6 +213,7 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
               {[undefined, 25, 40, 60, 100].map((presetVal, i) => (
                 <button
                   key={i}
+                  aria-pressed={filters.maxPrice === presetVal}
                   type="button"
                   onClick={() => onChange({ maxPrice: presetVal }, true)}
                   className={`px-3 py-1 rounded-full border text-xs font-medium ${
@@ -229,7 +233,7 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
                 onChange={(e) => onChange({ includeUnpriced: e.target.checked }, true)}
                 className="accent-[#6bb8d9] rounded"
               />
-              <span>Includi eventi senza prezzo su Ticketmaster</span>
+              <span>Includi eventi senza prezzo dichiarato</span>
             </label>
           </div>
 
@@ -241,26 +245,28 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
             </div>
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="text-[11px] text-text-muted block mb-1">Da data</label>
+                <label htmlFor="date-from" className="text-[11px] text-text-muted block mb-1">Dal</label>
                 <input
                   type="date"
+                  id="date-from"
                   value={filters.dateFrom?.slice(0, 10) || ''}
                   onChange={(e) =>
                     onChange({
-                      dateFrom: e.target.value ? new Date(e.target.value).toISOString() : undefined,
+                      dateFrom: e.target.value || undefined,
                     })
                   }
                   className="w-full bg-card-subtle border border-border-subtle rounded-xl px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-accent-primary"
                 />
               </div>
               <div>
-                <label className="text-[11px] text-text-muted block mb-1">A data</label>
+                <label htmlFor="date-to" className="text-[11px] text-text-muted block mb-1">Al</label>
                 <input
                   type="date"
+                  id="date-to"
                   value={filters.dateTo?.slice(0, 10) || ''}
                   onChange={(e) =>
                     onChange({
-                      dateTo: e.target.value ? new Date(e.target.value).toISOString() : undefined,
+                      dateTo: e.target.value || undefined,
                     })
                   }
                   className="w-full bg-card-subtle border border-border-subtle rounded-xl px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-accent-primary"

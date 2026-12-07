@@ -62,9 +62,9 @@ export const EventCard: React.FC<EventCardProps> = ({
           loading="lazy"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          onLoad={e => { e.currentTarget.style.visibility = 'visible'; }}
           onError={(e) => {
-            (e.target as HTMLImageElement).src =
-              'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800&q=80';
+            e.currentTarget.style.visibility = 'hidden';
           }}
         />
 
@@ -90,7 +90,8 @@ export const EventCard: React.FC<EventCardProps> = ({
               : 'bg-black/60 hover:bg-black/80 text-white/85 hover:text-white border border-white/10'
           }`}
           title={isFavorite ? 'Rimuovi dai preferiti' : 'Salva nei preferiti'}
-          aria-label="Salva nei preferiti"
+          aria-label={isFavorite ? 'Rimuovi dai preferiti' : 'Salva nei preferiti'}
+          aria-pressed={isFavorite}
         >
           <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />
         </button>
@@ -128,10 +129,9 @@ export const EventCard: React.FC<EventCardProps> = ({
           </div>
 
           <h3
-            onClick={onSelectEvent}
             className="text-base sm:text-lg font-bold text-white leading-snug line-clamp-2 hover:text-accent-primary cursor-pointer transition-colors"
           >
-            {event.name}
+            <button type="button" className="text-left" onClick={onSelectEvent}>{event.name}</button>
           </h3>
 
           {event.artistNames && event.artistNames.length > 0 && (
@@ -159,6 +159,7 @@ export const EventCard: React.FC<EventCardProps> = ({
         {/* Compatibility Details Accordion */}
         <div>
           <button
+            aria-expanded={showSubScores}
             onClick={() => setShowSubScores(!showSubScores)}
             className="w-full flex items-center justify-between text-[11px] text-text-muted hover:text-white py-1 transition-colors"
           >
@@ -211,7 +212,7 @@ export const EventCard: React.FC<EventCardProps> = ({
                 </span>
               </div>
             ) : (
-              <span className="text-text-muted text-[11px]">Prezzo su Ticketmaster</span>
+              <span className="text-text-muted text-[11px]">Prezzo non disponibile</span>
             )}
           </div>
 

@@ -12,7 +12,7 @@ export function registerErrorHandler(app: FastifyInstance) {
 
   // Global RFC 9457 Problem Details Handler
   app.setErrorHandler((error: any, request: FastifyRequest, reply: FastifyReply) => {
-    const statusCode = error.validation ? 422 : (error.statusCode || 500);
+    const statusCode = error.validation ? 422 : (error.statusCode || (reply.statusCode >= 400 ? reply.statusCode : 500));
     const correlationId = (request as any).correlationId || crypto.randomUUID();
 
     let errorCode = error.code || 'INTERNAL_ERROR';
@@ -32,7 +32,7 @@ export function registerErrorHandler(app: FastifyInstance) {
       status: statusCode,
       detail: error.message || 'An unexpected error occurred.',
       errorCode,
-      instance: request.raw.url,
+      instance: request.raw.url?.split('?')[0],
       correlationId,
       invalidParams: error.validation
         ? error.validation.map((v: any) => ({

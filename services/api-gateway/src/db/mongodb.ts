@@ -67,7 +67,7 @@ export async function connectGatewayDatabase(): Promise<boolean> {
     });
     isConnected = true;
     isInMemoryFallback = false;
-    console.log(`[api-gateway] Connected to MongoDB at ${config.mongodbUri}`);
+    console.log('[api-gateway] Connected to MongoDB');
     return true;
   } catch (err: any) {
     console.warn(`[api-gateway] MongoDB connection failed (${err.message}). Using In-Memory Gateway Store.`);

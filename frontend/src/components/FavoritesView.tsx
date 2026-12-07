@@ -79,9 +79,9 @@ export const FavoritesView: React.FC<FavoritesViewProps> = ({
                       alt={fav.name}
                       loading="lazy"
                       referrerPolicy="no-referrer"
+                      onLoad={e => { e.currentTarget.style.visibility = 'visible'; }}
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src =
-                          'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800&q=80';
+                        e.currentTarget.style.visibility = 'hidden';
                       }}
                       className="w-full h-full object-cover"
                     />
@@ -126,7 +126,7 @@ export const FavoritesView: React.FC<FavoritesViewProps> = ({
                       <span className="text-xs text-text-secondary font-medium">
                         {fav.priceRange
                           ? `Da ${fav.priceRange.min} ${fav.priceRange.currency === 'EUR' ? '€' : fav.priceRange.currency}`
-                          : 'Prezzo su Ticketmaster'}
+                          : 'Prezzo non disponibile'}
                       </span>
 
                       <a

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Header } from './components/Header.js';
 import { HeroBanner } from './components/HeroBanner.js';
 import { IPhoneTabBar, AppTab } from './components/IPhoneTabBar.js';
@@ -22,6 +22,8 @@ export function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
+  const latestRequest = useRef(0);
+  const [authError, setAuthError] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<ScoredEvent | null>(null);
   const [legalModalOpen, setLegalModalOpen] = useState<boolean>(false);
   const [legalTab, setLegalTab] = useState<LegalTab>('privacy');
@@ -35,6 +37,7 @@ export function App() {
     includeUnpriced: true,
   });
 
+  const currentFiltersRef = useRef(filters);
   const { favorites, isFavorite, toggleFavorite, removeFavorite, totalFavorites } = useFavorites();
 
   const checkSession = useCallback(async () => {
@@ -47,16 +50,18 @@ export function App() {
   }, []);
 
   const loadMatches = useCallback(async (currentFilters: SearchFilters) => {
+    const request = ++latestRequest.current;
     setLoading(true);
     setError(null);
     try {
       const data = await apiClient.getMatches(currentFilters);
-      setMatchesData(data);
+      if (request === latestRequest.current) setMatchesData(data);
     } catch (err: any) {
-      console.error('Failed to load matches:', err);
+      if (request !== latestRequest.current) return;
+      setMatchesData(null);
       setError(err.message || 'Errore durante il recupero dei concerti consigliati');
     } finally {
-      setLoading(false);
+      if (request === latestRequest.current) setLoading(false);
     }
   }, []);
 
@@ -65,12 +70,13 @@ export function App() {
     if (urlParams.get('auth_success') === 'true') {
       window.history.replaceState({}, document.title, window.location.pathname);
     } else if (urlParams.get('auth_error')) {
-      setError(`Autenticazione fallita: ${urlParams.get('auth_error')}`);
+      setAuthError(true);
       window.history.replaceState({}, document.title, window.location.pathname);
     }
 
     checkSession();
     loadMatches(filters);
+    return () => { latestRequest.current++; };
   }, []);
 
   const handleSpotifyLogin = () => {
@@ -81,7 +87,7 @@ export function App() {
     try {
       await apiClient.logout();
       await checkSession();
-      await loadMatches(filters);
+      await loadMatches(currentFiltersRef.current);
     } catch (err: any) {
       console.error(err);
     }
@@ -96,7 +102,7 @@ export function App() {
     try {
       await apiClient.deleteAccount();
       await checkSession();
-      await loadMatches(filters);
+      await loadMatches(currentFiltersRef.current);
       alert('Sessione e chiavi effimere cancellate con successo.');
     } catch (err: any) {
       alert(`Errore cancellazione: ${err.message}`);
@@ -104,13 +110,10 @@ export function App() {
   };
 
   const handleFilterChange = (updated: Partial<SearchFilters>, autoFetch = false) => {
-    setFilters((prev) => {
-      const next = { ...prev, ...updated };
-      if (autoFetch) {
-        loadMatches(next);
-      }
-      return next;
-    });
+    const next = { ...currentFiltersRef.current, ...updated };
+    currentFiltersRef.current = next;
+    setFilters(next);
+    if (autoFetch) loadMatches(next);
   };
 
   const handleFilterSubmit = () => {
@@ -138,8 +141,8 @@ export function App() {
             <HeroBanner
               isAuthenticated={session.authenticated}
               onSpotifyLogin={handleSpotifyLogin}
-              loading={loading}
             />
+            {authError && <p role="alert" className="text-sm text-accent-rose">Accesso Spotify non riuscito. Puoi riprovare o esplorare gli eventi della zona.</p>}
 
             <ContextRibbon
               data={matchesData}
@@ -154,7 +157,7 @@ export function App() {
             />
 
             {error && (
-              <div className="bg-accent-rose/10 border border-accent-rose/30 text-accent-rose rounded-2xl p-4 flex items-center justify-between text-xs sm:text-sm">
+              <div role="alert" className="bg-accent-rose/10 border border-accent-rose/30 text-accent-rose rounded-2xl p-4 flex items-center justify-between text-xs sm:text-sm">
                 <div className="flex items-center space-x-2">
                   <AlertCircle className="w-5 h-5 flex-shrink-0" />
                   <span>{error}</span>
@@ -169,7 +172,7 @@ export function App() {
             )}
 
             <section className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap gap-2 items-baseline justify-between">
                 <h3 className="text-base sm:text-lg font-bold text-white flex items-center space-x-2">
                   <Music className="w-4 h-4 text-accent-primary" />
                   <span>Concerti ed eventi selezionati</span>

@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import { Modal } from './Modal.js';
 import { X, Calendar, MapPin, ExternalLink, ShieldCheck, Sun, Heart, Euro, Sparkles } from 'lucide-react';
 import { ScoredEvent } from '@eventspot/shared';
 
@@ -17,20 +18,6 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   isFavorite,
   onToggleFavorite,
 }) => {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-    }
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
-    };
-  }, [isOpen, onClose]);
-
   if (!isOpen || !match) return null;
 
   const { event, score, distanceKm, naturalLanguageReason } = match;
@@ -47,10 +34,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
   });
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
-      onClick={onClose}
-    >
+    <Modal label="Dettagli evento" onClose={onClose}>
       <div
         className="relative w-full max-w-2xl bg-card border border-border-active rounded-3xl shadow-popover overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
@@ -64,9 +48,9 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
             }
             alt={event.name}
             referrerPolicy="no-referrer"
+            onLoad={e => { e.currentTarget.style.visibility = 'visible'; }}
             onError={(e) => {
-              (e.target as HTMLImageElement).src =
-                'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800&q=80';
+              e.currentTarget.style.visibility = 'hidden';
             }}
             className="w-full h-full object-cover"
           />
@@ -157,7 +141,7 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
                 <span className="font-bold text-white block">
                   {event.priceRange
                     ? `${event.priceRange.min} - ${event.priceRange.max} ${event.priceRange.currency === 'EUR' ? '€' : event.priceRange.currency}`
-                    : 'Prezzo su Ticketmaster'}
+                    : 'Prezzo non disponibile'}
                 </span>
                 <span className="text-xs text-text-secondary">Biglietteria ufficiale</span>
               </div>
@@ -201,11 +185,11 @@ export const EventDetailModal: React.FC<EventDetailModalProps> = ({
             rel="noopener noreferrer"
             className="px-6 py-2.5 rounded-full bg-accent-primary hover:bg-accent-primary-hover text-on-accent font-bold text-xs sm:text-sm flex items-center space-x-2 shadow-accent transition-colors"
           >
-            <span>Acquista su Ticketmaster</span>
+            <span>Vai ai biglietti</span>
             <ExternalLink className="w-4 h-4" />
           </a>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };

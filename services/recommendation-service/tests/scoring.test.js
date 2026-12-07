@@ -270,6 +270,16 @@ async function testRecommendationService() {
   console.log(`✅ Fallback Mode verified: mode=${fallbackData.scoringMode}, semanticSim=${fallbackTop.subScores.semanticSim}`);
   console.log(`   - Fallback Explanation: "${fallbackTop.naturalLanguageReason}"`);
 
+  const priced = scoringEngine.rankEvents({ ...fallbackContext, includeUnpriced: false }, mockEvents);
+  if (priced.matches.some(m => !m.event.priceRange) || !priced.matches.length) {
+    throw new Error('Unpriced filter failed without a budget');
+  }
+  const wide = scoringEngine.rankEvents(activeContext, mockEvents, 'distance', 200);
+  const standard = scoringEngine.rankEvents(activeContext, mockEvents, 'distance', 50);
+  if (!wide.matches.some((m, i) => m.subScores.spatialDecay > standard.matches[i].subScores.spatialDecay)) {
+    throw new Error('Search radius did not affect spatial score');
+  }
+
   // 4. Sorting Verification
   console.log('\n--- 4. Sorting Criteria Verification ---');
   const sortByDate = scoringEngine.rankEvents(activeContext, mockEvents, 'date');

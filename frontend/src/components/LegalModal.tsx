@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React from 'react';
+import { Modal } from './Modal.js';
 import { X, ShieldCheck, Cookie, FileText, Radio, Database, Lock, Trash2 } from 'lucide-react';
 
 export type LegalTab = 'privacy' | 'cookie' | 'terms' | 'architecture';
@@ -20,16 +21,6 @@ export const LegalModal: React.FC<LegalModalProps> = ({
   isAuthenticated,
   onDeleteAccount,
 }) => {
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKey);
-    }
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [isOpen, onClose]);
-
   if (!isOpen) return null;
 
   const tabs: Array<{ id: LegalTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
@@ -40,10 +31,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
   ];
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
-      onClick={onClose}
-    >
+    <Modal label="Informative EventSpot" onClose={onClose}>
       <div
         className="relative w-full max-w-2xl bg-card border border-border-active rounded-3xl shadow-popover overflow-hidden flex flex-col max-h-[88vh]"
         onClick={(e) => e.stopPropagation()}
@@ -211,6 +199,6 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };

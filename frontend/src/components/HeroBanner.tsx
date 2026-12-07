@@ -4,13 +4,11 @@ import { Music } from 'lucide-react';
 interface HeroBannerProps {
   isAuthenticated: boolean;
   onSpotifyLogin: () => void;
-  loading: boolean;
 }
 
 export const HeroBanner: React.FC<HeroBannerProps> = ({
   isAuthenticated,
   onSpotifyLogin,
-  loading,
 }) => {
   if (isAuthenticated) {
     return (
@@ -23,26 +21,22 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
   }
 
   return (
-    <section className="space-y-5 pt-2">
+    <section className="rounded-3xl border border-border-active bg-gradient-to-br from-[#1c3440] via-card to-surface px-5 py-7 sm:px-8 sm:py-10 space-y-4">
       <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-none">
-        Ciao <span className="text-accent-primary">ascoltatore?</span>
+        Musica dal vivo <span className="text-accent-primary">vicino a te</span>
       </h1>
 
-      <div className="bg-card border border-border-subtle rounded-2xl p-5 sm:p-6 shadow-card space-y-4">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5 max-w-2xl">
-          <h2 className="text-base sm:text-lg font-bold text-white">
-            Accedi per vedere gli eventi scelti per te
-          </h2>
-          <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
-            Collega il tuo account Spotify (solo sessione recente, zero storico salvato) per abbinare ciò che stai ascoltando ora alla tua posizione GPS, fascia oraria e meteo.
+          <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
+            Esplora i concerti della zona. Collega Spotify per scoprire quelli più affini ai tuoi ascolti recenti.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <button
             onClick={onSpotifyLogin}
-            disabled={loading}
-            className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full bg-accent-primary hover:bg-accent-primary-hover text-on-accent font-bold text-xs sm:text-sm shadow-accent disabled:opacity-50"
+            className="inline-flex whitespace-nowrap items-center space-x-2 px-6 py-2.5 rounded-full bg-accent-primary hover:bg-accent-primary-hover text-on-accent font-bold text-xs sm:text-sm shadow-accent disabled:opacity-50"
           >
             <Music className="w-4 h-4 stroke-[2.5]" />
             <span>Accedi con Spotify</span>

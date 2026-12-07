@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
   --bg-canvas: #000000;
   --bg-surface: #0b0c0e;
   --bg-surface-elevated: #141518;
@@ -12,7 +13,7 @@
   --border-active: #3a3d45;
   --text-primary: #ffffff;
   --text-secondary: #a1a5ad;
-  --text-muted: #6c707a;
+  --text-muted: #9a9fa9;
   --accent-primary: #6bb8d9;
   --accent-primary-hover: #85c9e7;
   --accent-primary-glow: rgba(107, 184, 217, 0.22);

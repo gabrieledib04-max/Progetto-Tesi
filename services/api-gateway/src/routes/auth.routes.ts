@@ -23,7 +23,9 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
       },
     },
   }, async (req, reply) => {
-    const query = req.query as { mock?: boolean };
+    if ((req.query as { mock?: boolean }).mock && !config.mockExternalProviders) {
+      throw Object.assign(new Error('Modalità demo disattivata'), { statusCode: 403 });
+    }
     const state = spotifyPkceService.generateState();
     const verifier = spotifyPkceService.generateCodeVerifier();
     const challenge = spotifyPkceService.generateCodeChallenge(verifier);
@@ -31,7 +33,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
     // Save attempt with 10 min TTL in MongoDB
     await sessionService.createAuthAttempt(state, verifier);
 
-    if (query.mock || config.mockExternalProviders || !config.spotify.clientId) {
+    if (config.mockExternalProviders) {
       // Direct mock redirect for seamless sandbox evaluation
       const callbackUrl = `/v1/auth/callback?code=mock_code_${crypto.randomBytes(8).toString('hex')}&state=${state}`;
       return reply.redirect(callbackUrl);
@@ -163,6 +165,9 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
       },
     },
   }, async (_req, reply) => {
+    if (!config.mockExternalProviders) {
+      throw Object.assign(new Error('Modalità demo disattivata'), { statusCode: 403 });
+    }
     const rawSessionId = 'mock_sess_' + crypto.randomBytes(24).toString('hex');
     const { spotifyUserHash } = await sessionService.createSession({
       rawSessionId,

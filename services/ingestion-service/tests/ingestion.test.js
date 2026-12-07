@@ -60,7 +60,7 @@ async function testIngestion() {
   // 4. Search Candidate Events
   const eventsRes = await app.inject({
     method: 'GET',
-    url: '/internal/events/search?lat=45.4642&lon=9.1900&radiusKm=50',
+    url: '/internal/events/search?lat=45.4642&lon=9.1900&radiusKm=50&dateFrom=2026-12-01T00:00:00Z&dateTo=2026-12-31T23:59:59Z',
   });
   if (eventsRes.statusCode !== 200) {
     throw new Error(`/internal/events/search returned ${eventsRes.statusCode}`);
@@ -74,13 +74,22 @@ async function testIngestion() {
   // Verify second call hits cache
   const eventsCachedRes = await app.inject({
     method: 'GET',
-    url: '/internal/events/search?lat=45.4642&lon=9.1900&radiusKm=50',
+    url: '/internal/events/search?lat=45.4642&lon=9.1900&radiusKm=50&dateFrom=2026-12-01T00:00:00Z&dateTo=2026-12-31T23:59:59Z',
   });
   const cachedPayload = JSON.parse(eventsCachedRes.payload);
   if (!cachedPayload.cacheHit) {
     throw new Error('Second call for identical parameters should hit cache!');
   }
   console.log('✅ Events cache hit verified (cache-aside with fresh/stale TTL)');
+
+  const narrow = await eventAggregatorService.searchEvents({ lat: 45.4642, lon: 9.19, radiusKm: 50,
+    dateFrom: '2026-12-10T00:00:00Z', dateTo: '2026-12-10T19:00:00Z' });
+  if (narrow.events.length) throw new Error('Date filter included a later concert');
+  const evening = await eventAggregatorService.searchEvents({ lat: 45.4642, lon: 9.19, radiusKm: 50,
+    dateFrom: '2026-12-10T19:00:00Z', dateTo: '2026-12-10T23:59:59Z' });
+  if (!evening.cacheHit || !evening.events.some(e => e.id === 'tm_ev_milan_2')) {
+    throw new Error('Cached catalog lost a concert later on the same day');
+  }
 
   // 5. Get Single Event by ID
   const eventId = eventsPayload.events[0].id;

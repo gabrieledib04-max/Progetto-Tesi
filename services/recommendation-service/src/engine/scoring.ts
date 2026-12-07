@@ -24,7 +24,8 @@ export class ScoringEngine {
   rankEvents(
     context: ContextVector,
     events: NormalizedEvent[],
-    sortBy: 'relevance' | 'date' | 'distance' | 'price' = 'relevance'
+    sortBy: 'relevance' | 'date' | 'distance' | 'price' = 'relevance',
+    radiusKm = 50
   ): RankResult {
     // 1. Budget & Price Filtering (FR-07)
     const filteredEvents = this.filterByPrice(events, context.maxPrice, context.includeUnpriced);
@@ -54,8 +55,8 @@ export class ScoringEngine {
       // Temporal Congruence
       const timeCongruence = computeTemporalCongruence(context.timeSlot, event.startDateTime);
 
-      // Spatial Decay (default reference radius 50km)
-      const spatialDecay = computeSpatialDecay(distanceKm, 50);
+      // Spatial decay relative to the requested search radius
+      const spatialDecay = computeSpatialDecay(distanceKm, radiusKm);
 
       // Weather Compatibility
       const weatherCompatibility = computeWeatherCompatibility(
@@ -159,13 +160,9 @@ export class ScoringEngine {
     maxPrice?: number,
     includeUnpriced = true
   ): NormalizedEvent[] {
-    if (maxPrice === undefined || maxPrice === null) {
-      return events;
-    }
-
     return events.filter((e) => {
       if (e.priceRange?.min !== undefined) {
-        return e.priceRange.min <= maxPrice;
+        return maxPrice == null || e.priceRange.min <= maxPrice;
       }
       // Event has no declared price range
       return includeUnpriced;

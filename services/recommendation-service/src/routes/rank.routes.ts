@@ -5,6 +5,7 @@ import { scoringEngine } from '../engine/scoring.js';
 interface RankBody {
   context: ContextVector;
   events: NormalizedEvent[];
+  radiusKm?: number;
   sortBy?: 'relevance' | 'date' | 'distance' | 'price';
 }
 
@@ -65,6 +66,7 @@ export const rankRoutes: FastifyPluginAsync = async (app) => {
             events: {
               type: 'array',
             },
+            radiusKm: { type: 'integer', minimum: 10, maximum: 200, default: 50 },
             sortBy: {
               type: 'string',
               enum: ['relevance', 'date', 'distance', 'price'],
@@ -77,7 +79,7 @@ export const rankRoutes: FastifyPluginAsync = async (app) => {
     async (req, reply) => {
       const { context, events, sortBy = 'relevance' } = req.body;
 
-      const ranked = scoringEngine.rankEvents(context, events || [], sortBy);
+      const ranked = scoringEngine.rankEvents(context, events || [], sortBy, req.body.radiusKm);
 
       return reply.code(200).send(ranked);
     }

@@ -13,6 +13,7 @@ export async function buildGatewayApp() {
   const app = Fastify({
     logger: {
       level: config.logLevel,
+      serializers: { req: req => ({ method: req.method, route: req.routeOptions?.url }) },
       redact: ['req.headers.authorization', 'req.headers.cookie'],
     },
   });
