@@ -1,0 +1,745 @@
+{
+  "kind": "synthetic",
+  "labelSource": "Declared scenario preferences. No human participants.",
+  "k": 10,
+  "datasetSha256": "9bb74b3361622de711747fda1a1eaf8324abd59dd8694239f4fff5ba730c1507",
+  "queries": 16,
+  "variants": {
+    "full": {
+      "precision": 0.5875,
+      "recall": 0.45,
+      "ndcg": 0.5981227338381297,
+      "mrr": 0.625,
+      "coverage": 1.0,
+      "ndcgDelta": 0.47312273383812975,
+      "ndcgDelta95BootstrapCI": [
+        0.23656136691906487,
+        0.7096841007571947
+      ],
+      "ndcgDeltaVsFull": 0.0
+    },
+    "without_music": {
+      "precision": 0.26875,
+      "recall": 0.13125,
+      "ndcg": 0.2768774716110686,
+      "mrr": 0.34375,
+      "coverage": 0.375,
+      "ndcgDelta": 0.15187747161106863,
+      "ndcgDelta95BootstrapCI": [
+        0.03583649184862589,
+        0.29906157236826325
+      ],
+      "ndcgDeltaVsFull": -0.3212452622270612
+    },
+    "without_time": {
+      "precision": 0.625,
+      "recall": 0.46875,
+      "ndcg": 0.625,
+      "mrr": 0.625,
+      "coverage": 1.0,
+      "ndcgDelta": 0.5,
+      "ndcgDelta95BootstrapCI": [
+        0.25,
+        0.75
+      ],
+      "ndcgDeltaVsFull": 0.026877266161870222
+    },
+    "without_distance": {
+      "precision": 0.625,
+      "recall": 0.46875,
+      "ndcg": 0.625,
+      "mrr": 0.625,
+      "coverage": 1.0,
+      "ndcgDelta": 0.5,
+      "ndcgDelta95BootstrapCI": [
+        0.25,
+        0.75
+      ],
+      "ndcgDeltaVsFull": 0.026877266161870222
+    },
+    "without_weather": {
+      "precision": 0.55,
+      "recall": 0.43125,
+      "ndcg": 0.5427626722032819,
+      "mrr": 0.5625,
+      "coverage": 1.0,
+      "ndcgDelta": 0.4177626722032819,
+      "ndcgDelta95BootstrapCI": [
+        0.18914400830492287,
+        0.646381336101641
+      ],
+      "ndcgDeltaVsFull": -0.055360061634847864
+    },
+    "baseline_static": {
+      "precision": 0.125,
+      "recall": 0.03125,
+      "ndcg": 0.125,
+      "mrr": 0.125,
+      "coverage": 0.25,
+      "ndcgDelta": 0.0,
+      "ndcgDelta95BootstrapCI": [
+        0.0,
+        0.0
+      ],
+      "ndcgDeltaVsFull": -0.47312273383812975
+    }
+  },
+  "perQuery": [
+    {
+      "id": "q0",
+      "metrics": {
+        "full": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_music": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_time": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_distance": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_weather": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q1",
+      "metrics": {
+        "full": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_music": {
+          "precision": 0.3,
+          "recall": 0.3,
+          "ndcg": 0.2866919347890071,
+          "mrr": 0.5
+        },
+        "without_time": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_distance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_weather": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "metrics": {
+        "full": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_music": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_time": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_distance": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_weather": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "metrics": {
+        "full": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_music": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        },
+        "without_time": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_distance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_weather": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "metrics": {
+        "full": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_music": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_time": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_distance": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_weather": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "metrics": {
+        "full": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_music": {
+          "precision": 0.3,
+          "recall": 0.3,
+          "ndcg": 0.2866919347890071,
+          "mrr": 0.5
+        },
+        "without_time": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_distance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_weather": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "metrics": {
+        "full": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_music": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_time": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_distance": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_weather": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "metrics": {
+        "full": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_music": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        },
+        "without_time": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_distance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_weather": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "metrics": {
+        "full": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_music": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_time": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_distance": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_weather": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q9",
+      "metrics": {
+        "full": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_music": {
+          "precision": 0.3,
+          "recall": 0.3,
+          "ndcg": 0.2866919347890071,
+          "mrr": 0.5
+        },
+        "without_time": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_distance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_weather": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "metrics": {
+        "full": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_music": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_time": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_distance": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "without_weather": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0,
+          "ndcg": 0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "metrics": {
+        "full": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_music": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        },
+        "without_time": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_distance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_weather": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "metrics": {
+        "full": {
+          "precision": 0.7,
+          "recall": 0.35,
+          "ndcg": 0.7849818707050382,
+          "mrr": 1.0
+        },
+        "without_music": {
+          "precision": 0.7,
+          "recall": 0.35,
+          "ndcg": 0.7849818707050382,
+          "mrr": 1.0
+        },
+        "without_time": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_distance": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_weather": {
+          "precision": 0.4,
+          "recall": 0.2,
+          "ndcg": 0.3421013776262553,
+          "mrr": 0.5
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "metrics": {
+        "full": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_music": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_time": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_distance": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_weather": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "baseline_static": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "metrics": {
+        "full": {
+          "precision": 0.7,
+          "recall": 0.35,
+          "ndcg": 0.7849818707050382,
+          "mrr": 1.0
+        },
+        "without_music": {
+          "precision": 0.7,
+          "recall": 0.35,
+          "ndcg": 0.7849818707050382,
+          "mrr": 1.0
+        },
+        "without_time": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_distance": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_weather": {
+          "precision": 0.4,
+          "recall": 0.2,
+          "ndcg": 0.3421013776262553,
+          "mrr": 0.5
+        },
+        "baseline_static": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "ndcg": 0.0,
+          "mrr": 0
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "metrics": {
+        "full": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_music": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_time": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_distance": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "without_weather": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        },
+        "baseline_static": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "ndcg": 1.0,
+          "mrr": 1.0
+        }
+      }
+    }
+  ]
+}

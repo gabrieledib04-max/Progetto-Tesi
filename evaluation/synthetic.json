@@ -1,0 +1,3088 @@
+{
+  "kind": "synthetic",
+  "labelSource": "Declared scenario preferences. No human participants.",
+  "events": [
+    {
+      "id": "e0",
+      "name": "Synthetic 0",
+      "artistNames": [
+        "Artist 0"
+      ],
+      "genres": [
+        "rock"
+      ],
+      "startDateTime": "2026-12-08T20:00:00Z",
+      "venue": {
+        "name": "Venue 0",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.4642,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e1",
+      "name": "Synthetic 1",
+      "artistNames": [
+        "Artist 1"
+      ],
+      "genres": [
+        "jazz"
+      ],
+      "startDateTime": "2026-12-09T20:00:00Z",
+      "venue": {
+        "name": "Venue 1",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.4942,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e2",
+      "name": "Synthetic 2",
+      "artistNames": [
+        "Artist 2"
+      ],
+      "genres": [
+        "pop"
+      ],
+      "startDateTime": "2026-12-10T20:00:00Z",
+      "venue": {
+        "name": "Venue 2",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.5242,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e3",
+      "name": "Synthetic 3",
+      "artistNames": [
+        "Artist 3"
+      ],
+      "genres": [
+        "electronic"
+      ],
+      "startDateTime": "2026-12-11T20:00:00Z",
+      "venue": {
+        "name": "Venue 3",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.5542,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e4",
+      "name": "Synthetic 4",
+      "artistNames": [
+        "Artist 4"
+      ],
+      "genres": [
+        "rock"
+      ],
+      "startDateTime": "2026-12-12T20:00:00Z",
+      "venue": {
+        "name": "Venue 4",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.584199999999996,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e5",
+      "name": "Synthetic 5",
+      "artistNames": [
+        "Artist 5"
+      ],
+      "genres": [
+        "jazz"
+      ],
+      "startDateTime": "2026-12-13T20:00:00Z",
+      "venue": {
+        "name": "Venue 5",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6142,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e6",
+      "name": "Synthetic 6",
+      "artistNames": [
+        "Artist 6"
+      ],
+      "genres": [
+        "pop"
+      ],
+      "startDateTime": "2026-12-14T20:00:00Z",
+      "venue": {
+        "name": "Venue 6",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6442,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e7",
+      "name": "Synthetic 7",
+      "artistNames": [
+        "Artist 7"
+      ],
+      "genres": [
+        "electronic"
+      ],
+      "startDateTime": "2026-12-15T20:00:00Z",
+      "venue": {
+        "name": "Venue 7",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6742,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e8",
+      "name": "Synthetic 8",
+      "artistNames": [
+        "Artist 8"
+      ],
+      "genres": [
+        "rock"
+      ],
+      "startDateTime": "2026-12-16T20:00:00Z",
+      "venue": {
+        "name": "Venue 8",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.4642,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e9",
+      "name": "Synthetic 9",
+      "artistNames": [
+        "Artist 9"
+      ],
+      "genres": [
+        "jazz"
+      ],
+      "startDateTime": "2026-12-17T20:00:00Z",
+      "venue": {
+        "name": "Venue 9",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.4942,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e10",
+      "name": "Synthetic 10",
+      "artistNames": [
+        "Artist 10"
+      ],
+      "genres": [
+        "pop"
+      ],
+      "startDateTime": "2026-12-18T20:00:00Z",
+      "venue": {
+        "name": "Venue 10",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.5242,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e11",
+      "name": "Synthetic 11",
+      "artistNames": [
+        "Artist 11"
+      ],
+      "genres": [
+        "electronic"
+      ],
+      "startDateTime": "2026-12-19T20:00:00Z",
+      "venue": {
+        "name": "Venue 11",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.5542,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e12",
+      "name": "Synthetic 12",
+      "artistNames": [
+        "Artist 12"
+      ],
+      "genres": [
+        "rock"
+      ],
+      "startDateTime": "2026-12-20T20:00:00Z",
+      "venue": {
+        "name": "Venue 12",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.584199999999996,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e13",
+      "name": "Synthetic 13",
+      "artistNames": [
+        "Artist 13"
+      ],
+      "genres": [
+        "jazz"
+      ],
+      "startDateTime": "2026-12-21T20:00:00Z",
+      "venue": {
+        "name": "Venue 13",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6142,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e14",
+      "name": "Synthetic 14",
+      "artistNames": [
+        "Artist 14"
+      ],
+      "genres": [
+        "pop"
+      ],
+      "startDateTime": "2026-12-22T20:00:00Z",
+      "venue": {
+        "name": "Venue 14",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6442,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e15",
+      "name": "Synthetic 15",
+      "artistNames": [
+        "Artist 15"
+      ],
+      "genres": [
+        "electronic"
+      ],
+      "startDateTime": "2026-12-23T20:00:00Z",
+      "venue": {
+        "name": "Venue 15",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6742,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e16",
+      "name": "Synthetic 16",
+      "artistNames": [
+        "Artist 16"
+      ],
+      "genres": [
+        "rock"
+      ],
+      "startDateTime": "2026-12-24T20:00:00Z",
+      "venue": {
+        "name": "Venue 16",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.4642,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e17",
+      "name": "Synthetic 17",
+      "artistNames": [
+        "Artist 17"
+      ],
+      "genres": [
+        "jazz"
+      ],
+      "startDateTime": "2026-12-25T20:00:00Z",
+      "venue": {
+        "name": "Venue 17",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.4942,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e18",
+      "name": "Synthetic 18",
+      "artistNames": [
+        "Artist 18"
+      ],
+      "genres": [
+        "pop"
+      ],
+      "startDateTime": "2026-12-26T20:00:00Z",
+      "venue": {
+        "name": "Venue 18",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.5242,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e19",
+      "name": "Synthetic 19",
+      "artistNames": [
+        "Artist 19"
+      ],
+      "genres": [
+        "electronic"
+      ],
+      "startDateTime": "2026-12-27T20:00:00Z",
+      "venue": {
+        "name": "Venue 19",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.5542,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e20",
+      "name": "Synthetic 20",
+      "artistNames": [
+        "Artist 20"
+      ],
+      "genres": [
+        "rock"
+      ],
+      "startDateTime": "2026-12-08T20:00:00Z",
+      "venue": {
+        "name": "Venue 20",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.584199999999996,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e21",
+      "name": "Synthetic 21",
+      "artistNames": [
+        "Artist 21"
+      ],
+      "genres": [
+        "jazz"
+      ],
+      "startDateTime": "2026-12-09T20:00:00Z",
+      "venue": {
+        "name": "Venue 21",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6142,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e22",
+      "name": "Synthetic 22",
+      "artistNames": [
+        "Artist 22"
+      ],
+      "genres": [
+        "pop"
+      ],
+      "startDateTime": "2026-12-10T20:00:00Z",
+      "venue": {
+        "name": "Venue 22",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6442,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e23",
+      "name": "Synthetic 23",
+      "artistNames": [
+        "Artist 23"
+      ],
+      "genres": [
+        "electronic"
+      ],
+      "startDateTime": "2026-12-11T20:00:00Z",
+      "venue": {
+        "name": "Venue 23",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6742,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e24",
+      "name": "Synthetic 24",
+      "artistNames": [
+        "Artist 24"
+      ],
+      "genres": [
+        "rock"
+      ],
+      "startDateTime": "2026-12-12T20:00:00Z",
+      "venue": {
+        "name": "Venue 24",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.4642,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e25",
+      "name": "Synthetic 25",
+      "artistNames": [
+        "Artist 25"
+      ],
+      "genres": [
+        "jazz"
+      ],
+      "startDateTime": "2026-12-13T20:00:00Z",
+      "venue": {
+        "name": "Venue 25",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.4942,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e26",
+      "name": "Synthetic 26",
+      "artistNames": [
+        "Artist 26"
+      ],
+      "genres": [
+        "pop"
+      ],
+      "startDateTime": "2026-12-14T20:00:00Z",
+      "venue": {
+        "name": "Venue 26",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.5242,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e27",
+      "name": "Synthetic 27",
+      "artistNames": [
+        "Artist 27"
+      ],
+      "genres": [
+        "electronic"
+      ],
+      "startDateTime": "2026-12-15T20:00:00Z",
+      "venue": {
+        "name": "Venue 27",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.5542,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e28",
+      "name": "Synthetic 28",
+      "artistNames": [
+        "Artist 28"
+      ],
+      "genres": [
+        "rock"
+      ],
+      "startDateTime": "2026-12-16T20:00:00Z",
+      "venue": {
+        "name": "Venue 28",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.584199999999996,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e29",
+      "name": "Synthetic 29",
+      "artistNames": [
+        "Artist 29"
+      ],
+      "genres": [
+        "jazz"
+      ],
+      "startDateTime": "2026-12-17T20:00:00Z",
+      "venue": {
+        "name": "Venue 29",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6142,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e30",
+      "name": "Synthetic 30",
+      "artistNames": [
+        "Artist 30"
+      ],
+      "genres": [
+        "pop"
+      ],
+      "startDateTime": "2026-12-18T20:00:00Z",
+      "venue": {
+        "name": "Venue 30",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6442,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e31",
+      "name": "Synthetic 31",
+      "artistNames": [
+        "Artist 31"
+      ],
+      "genres": [
+        "electronic"
+      ],
+      "startDateTime": "2026-12-19T20:00:00Z",
+      "venue": {
+        "name": "Venue 31",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6742,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e32",
+      "name": "Synthetic 32",
+      "artistNames": [
+        "Artist 32"
+      ],
+      "genres": [
+        "rock"
+      ],
+      "startDateTime": "2026-12-20T20:00:00Z",
+      "venue": {
+        "name": "Venue 32",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.4642,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e33",
+      "name": "Synthetic 33",
+      "artistNames": [
+        "Artist 33"
+      ],
+      "genres": [
+        "jazz"
+      ],
+      "startDateTime": "2026-12-21T20:00:00Z",
+      "venue": {
+        "name": "Venue 33",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.4942,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e34",
+      "name": "Synthetic 34",
+      "artistNames": [
+        "Artist 34"
+      ],
+      "genres": [
+        "pop"
+      ],
+      "startDateTime": "2026-12-22T20:00:00Z",
+      "venue": {
+        "name": "Venue 34",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.5242,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e35",
+      "name": "Synthetic 35",
+      "artistNames": [
+        "Artist 35"
+      ],
+      "genres": [
+        "electronic"
+      ],
+      "startDateTime": "2026-12-23T20:00:00Z",
+      "venue": {
+        "name": "Venue 35",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.5542,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e36",
+      "name": "Synthetic 36",
+      "artistNames": [
+        "Artist 36"
+      ],
+      "genres": [
+        "rock"
+      ],
+      "startDateTime": "2026-12-24T20:00:00Z",
+      "venue": {
+        "name": "Venue 36",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.584199999999996,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e37",
+      "name": "Synthetic 37",
+      "artistNames": [
+        "Artist 37"
+      ],
+      "genres": [
+        "jazz"
+      ],
+      "startDateTime": "2026-12-25T20:00:00Z",
+      "venue": {
+        "name": "Venue 37",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6142,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e38",
+      "name": "Synthetic 38",
+      "artistNames": [
+        "Artist 38"
+      ],
+      "genres": [
+        "pop"
+      ],
+      "startDateTime": "2026-12-26T20:00:00Z",
+      "venue": {
+        "name": "Venue 38",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6442,
+        "lon": 9.19,
+        "isOutdoor": true
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    },
+    {
+      "id": "e39",
+      "name": "Synthetic 39",
+      "artistNames": [
+        "Artist 39"
+      ],
+      "genres": [
+        "electronic"
+      ],
+      "startDateTime": "2026-12-27T20:00:00Z",
+      "venue": {
+        "name": "Venue 39",
+        "city": "Milano",
+        "country": "IT",
+        "lat": 45.6742,
+        "lon": 9.19,
+        "isOutdoor": false
+      },
+      "priceRange": {
+        "min": 10,
+        "max": 40,
+        "currency": "EUR"
+      },
+      "priceStatus": "AVAILABLE",
+      "ticketUrl": "https://example.org",
+      "imageUrl": ""
+    }
+  ],
+  "queries": [
+    {
+      "id": "q0",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": true,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 0,
+        "e2": 0,
+        "e3": 0,
+        "e4": 0,
+        "e5": 0,
+        "e6": 0,
+        "e7": 0,
+        "e8": 0,
+        "e9": 0,
+        "e10": 0,
+        "e11": 0,
+        "e12": 0,
+        "e13": 0,
+        "e14": 0,
+        "e15": 0,
+        "e16": 0,
+        "e17": 0,
+        "e18": 0,
+        "e19": 0,
+        "e20": 0,
+        "e21": 0,
+        "e22": 0,
+        "e23": 0,
+        "e24": 0,
+        "e25": 0,
+        "e26": 0,
+        "e27": 0,
+        "e28": 0,
+        "e29": 0,
+        "e30": 0,
+        "e31": 0,
+        "e32": 0,
+        "e33": 0,
+        "e34": 0,
+        "e35": 0,
+        "e36": 0,
+        "e37": 0,
+        "e38": 0,
+        "e39": 0
+      }
+    },
+    {
+      "id": "q1",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "jazz",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": false,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 1,
+        "e2": 0,
+        "e3": 0,
+        "e4": 0,
+        "e5": 1,
+        "e6": 0,
+        "e7": 0,
+        "e8": 0,
+        "e9": 1,
+        "e10": 0,
+        "e11": 0,
+        "e12": 0,
+        "e13": 1,
+        "e14": 0,
+        "e15": 0,
+        "e16": 0,
+        "e17": 1,
+        "e18": 0,
+        "e19": 0,
+        "e20": 0,
+        "e21": 1,
+        "e22": 0,
+        "e23": 0,
+        "e24": 0,
+        "e25": 1,
+        "e26": 0,
+        "e27": 0,
+        "e28": 0,
+        "e29": 1,
+        "e30": 0,
+        "e31": 0,
+        "e32": 0,
+        "e33": 1,
+        "e34": 0,
+        "e35": 0,
+        "e36": 0,
+        "e37": 1,
+        "e38": 0,
+        "e39": 0
+      }
+    },
+    {
+      "id": "q2",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "pop",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": true,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 0,
+        "e2": 0,
+        "e3": 0,
+        "e4": 0,
+        "e5": 0,
+        "e6": 0,
+        "e7": 0,
+        "e8": 0,
+        "e9": 0,
+        "e10": 0,
+        "e11": 0,
+        "e12": 0,
+        "e13": 0,
+        "e14": 0,
+        "e15": 0,
+        "e16": 0,
+        "e17": 0,
+        "e18": 0,
+        "e19": 0,
+        "e20": 0,
+        "e21": 0,
+        "e22": 0,
+        "e23": 0,
+        "e24": 0,
+        "e25": 0,
+        "e26": 0,
+        "e27": 0,
+        "e28": 0,
+        "e29": 0,
+        "e30": 0,
+        "e31": 0,
+        "e32": 0,
+        "e33": 0,
+        "e34": 0,
+        "e35": 0,
+        "e36": 0,
+        "e37": 0,
+        "e38": 0,
+        "e39": 0
+      }
+    },
+    {
+      "id": "q3",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "electronic",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": false,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 0,
+        "e2": 0,
+        "e3": 1,
+        "e4": 0,
+        "e5": 0,
+        "e6": 0,
+        "e7": 1,
+        "e8": 0,
+        "e9": 0,
+        "e10": 0,
+        "e11": 1,
+        "e12": 0,
+        "e13": 0,
+        "e14": 0,
+        "e15": 1,
+        "e16": 0,
+        "e17": 0,
+        "e18": 0,
+        "e19": 1,
+        "e20": 0,
+        "e21": 0,
+        "e22": 0,
+        "e23": 1,
+        "e24": 0,
+        "e25": 0,
+        "e26": 0,
+        "e27": 1,
+        "e28": 0,
+        "e29": 0,
+        "e30": 0,
+        "e31": 1,
+        "e32": 0,
+        "e33": 0,
+        "e34": 0,
+        "e35": 1,
+        "e36": 0,
+        "e37": 0,
+        "e38": 0,
+        "e39": 1
+      }
+    },
+    {
+      "id": "q4",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": true,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 0,
+        "e2": 0,
+        "e3": 0,
+        "e4": 0,
+        "e5": 0,
+        "e6": 0,
+        "e7": 0,
+        "e8": 0,
+        "e9": 0,
+        "e10": 0,
+        "e11": 0,
+        "e12": 0,
+        "e13": 0,
+        "e14": 0,
+        "e15": 0,
+        "e16": 0,
+        "e17": 0,
+        "e18": 0,
+        "e19": 0,
+        "e20": 0,
+        "e21": 0,
+        "e22": 0,
+        "e23": 0,
+        "e24": 0,
+        "e25": 0,
+        "e26": 0,
+        "e27": 0,
+        "e28": 0,
+        "e29": 0,
+        "e30": 0,
+        "e31": 0,
+        "e32": 0,
+        "e33": 0,
+        "e34": 0,
+        "e35": 0,
+        "e36": 0,
+        "e37": 0,
+        "e38": 0,
+        "e39": 0
+      }
+    },
+    {
+      "id": "q5",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "jazz",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": false,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 1,
+        "e2": 0,
+        "e3": 0,
+        "e4": 0,
+        "e5": 1,
+        "e6": 0,
+        "e7": 0,
+        "e8": 0,
+        "e9": 1,
+        "e10": 0,
+        "e11": 0,
+        "e12": 0,
+        "e13": 1,
+        "e14": 0,
+        "e15": 0,
+        "e16": 0,
+        "e17": 1,
+        "e18": 0,
+        "e19": 0,
+        "e20": 0,
+        "e21": 1,
+        "e22": 0,
+        "e23": 0,
+        "e24": 0,
+        "e25": 1,
+        "e26": 0,
+        "e27": 0,
+        "e28": 0,
+        "e29": 1,
+        "e30": 0,
+        "e31": 0,
+        "e32": 0,
+        "e33": 1,
+        "e34": 0,
+        "e35": 0,
+        "e36": 0,
+        "e37": 1,
+        "e38": 0,
+        "e39": 0
+      }
+    },
+    {
+      "id": "q6",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "pop",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": true,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 0,
+        "e2": 0,
+        "e3": 0,
+        "e4": 0,
+        "e5": 0,
+        "e6": 0,
+        "e7": 0,
+        "e8": 0,
+        "e9": 0,
+        "e10": 0,
+        "e11": 0,
+        "e12": 0,
+        "e13": 0,
+        "e14": 0,
+        "e15": 0,
+        "e16": 0,
+        "e17": 0,
+        "e18": 0,
+        "e19": 0,
+        "e20": 0,
+        "e21": 0,
+        "e22": 0,
+        "e23": 0,
+        "e24": 0,
+        "e25": 0,
+        "e26": 0,
+        "e27": 0,
+        "e28": 0,
+        "e29": 0,
+        "e30": 0,
+        "e31": 0,
+        "e32": 0,
+        "e33": 0,
+        "e34": 0,
+        "e35": 0,
+        "e36": 0,
+        "e37": 0,
+        "e38": 0,
+        "e39": 0
+      }
+    },
+    {
+      "id": "q7",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "electronic",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": false,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 0,
+        "e2": 0,
+        "e3": 1,
+        "e4": 0,
+        "e5": 0,
+        "e6": 0,
+        "e7": 1,
+        "e8": 0,
+        "e9": 0,
+        "e10": 0,
+        "e11": 1,
+        "e12": 0,
+        "e13": 0,
+        "e14": 0,
+        "e15": 1,
+        "e16": 0,
+        "e17": 0,
+        "e18": 0,
+        "e19": 1,
+        "e20": 0,
+        "e21": 0,
+        "e22": 0,
+        "e23": 1,
+        "e24": 0,
+        "e25": 0,
+        "e26": 0,
+        "e27": 1,
+        "e28": 0,
+        "e29": 0,
+        "e30": 0,
+        "e31": 1,
+        "e32": 0,
+        "e33": 0,
+        "e34": 0,
+        "e35": 1,
+        "e36": 0,
+        "e37": 0,
+        "e38": 0,
+        "e39": 1
+      }
+    },
+    {
+      "id": "q8",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": true,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 0,
+        "e2": 0,
+        "e3": 0,
+        "e4": 0,
+        "e5": 0,
+        "e6": 0,
+        "e7": 0,
+        "e8": 0,
+        "e9": 0,
+        "e10": 0,
+        "e11": 0,
+        "e12": 0,
+        "e13": 0,
+        "e14": 0,
+        "e15": 0,
+        "e16": 0,
+        "e17": 0,
+        "e18": 0,
+        "e19": 0,
+        "e20": 0,
+        "e21": 0,
+        "e22": 0,
+        "e23": 0,
+        "e24": 0,
+        "e25": 0,
+        "e26": 0,
+        "e27": 0,
+        "e28": 0,
+        "e29": 0,
+        "e30": 0,
+        "e31": 0,
+        "e32": 0,
+        "e33": 0,
+        "e34": 0,
+        "e35": 0,
+        "e36": 0,
+        "e37": 0,
+        "e38": 0,
+        "e39": 0
+      }
+    },
+    {
+      "id": "q9",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "jazz",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": false,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 1,
+        "e2": 0,
+        "e3": 0,
+        "e4": 0,
+        "e5": 1,
+        "e6": 0,
+        "e7": 0,
+        "e8": 0,
+        "e9": 1,
+        "e10": 0,
+        "e11": 0,
+        "e12": 0,
+        "e13": 1,
+        "e14": 0,
+        "e15": 0,
+        "e16": 0,
+        "e17": 1,
+        "e18": 0,
+        "e19": 0,
+        "e20": 0,
+        "e21": 1,
+        "e22": 0,
+        "e23": 0,
+        "e24": 0,
+        "e25": 1,
+        "e26": 0,
+        "e27": 0,
+        "e28": 0,
+        "e29": 1,
+        "e30": 0,
+        "e31": 0,
+        "e32": 0,
+        "e33": 1,
+        "e34": 0,
+        "e35": 0,
+        "e36": 0,
+        "e37": 1,
+        "e38": 0,
+        "e39": 0
+      }
+    },
+    {
+      "id": "q10",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "pop",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": true,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 0,
+        "e2": 0,
+        "e3": 0,
+        "e4": 0,
+        "e5": 0,
+        "e6": 0,
+        "e7": 0,
+        "e8": 0,
+        "e9": 0,
+        "e10": 0,
+        "e11": 0,
+        "e12": 0,
+        "e13": 0,
+        "e14": 0,
+        "e15": 0,
+        "e16": 0,
+        "e17": 0,
+        "e18": 0,
+        "e19": 0,
+        "e20": 0,
+        "e21": 0,
+        "e22": 0,
+        "e23": 0,
+        "e24": 0,
+        "e25": 0,
+        "e26": 0,
+        "e27": 0,
+        "e28": 0,
+        "e29": 0,
+        "e30": 0,
+        "e31": 0,
+        "e32": 0,
+        "e33": 0,
+        "e34": 0,
+        "e35": 0,
+        "e36": 0,
+        "e37": 0,
+        "e38": 0,
+        "e39": 0
+      }
+    },
+    {
+      "id": "q11",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "electronic",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": false,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": false,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 0,
+        "e2": 0,
+        "e3": 1,
+        "e4": 0,
+        "e5": 0,
+        "e6": 0,
+        "e7": 1,
+        "e8": 0,
+        "e9": 0,
+        "e10": 0,
+        "e11": 1,
+        "e12": 0,
+        "e13": 0,
+        "e14": 0,
+        "e15": 1,
+        "e16": 0,
+        "e17": 0,
+        "e18": 0,
+        "e19": 1,
+        "e20": 0,
+        "e21": 0,
+        "e22": 0,
+        "e23": 1,
+        "e24": 0,
+        "e25": 0,
+        "e26": 0,
+        "e27": 1,
+        "e28": 0,
+        "e29": 0,
+        "e30": 0,
+        "e31": 1,
+        "e32": 0,
+        "e33": 0,
+        "e34": 0,
+        "e35": 1,
+        "e36": 0,
+        "e37": 0,
+        "e38": 0,
+        "e39": 1
+      }
+    },
+    {
+      "id": "q12",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": true,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": true,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 1,
+        "e2": 0,
+        "e3": 1,
+        "e4": 0,
+        "e5": 1,
+        "e6": 0,
+        "e7": 1,
+        "e8": 0,
+        "e9": 1,
+        "e10": 0,
+        "e11": 1,
+        "e12": 0,
+        "e13": 1,
+        "e14": 0,
+        "e15": 1,
+        "e16": 0,
+        "e17": 1,
+        "e18": 0,
+        "e19": 1,
+        "e20": 0,
+        "e21": 1,
+        "e22": 0,
+        "e23": 1,
+        "e24": 0,
+        "e25": 1,
+        "e26": 0,
+        "e27": 1,
+        "e28": 0,
+        "e29": 1,
+        "e30": 0,
+        "e31": 1,
+        "e32": 0,
+        "e33": 1,
+        "e34": 0,
+        "e35": 1,
+        "e36": 0,
+        "e37": 1,
+        "e38": 0,
+        "e39": 1
+      }
+    },
+    {
+      "id": "q13",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "jazz",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": true,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": false,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 1,
+        "e1": 1,
+        "e2": 1,
+        "e3": 1,
+        "e4": 1,
+        "e5": 1,
+        "e6": 1,
+        "e7": 1,
+        "e8": 1,
+        "e9": 1,
+        "e10": 1,
+        "e11": 1,
+        "e12": 1,
+        "e13": 1,
+        "e14": 1,
+        "e15": 1,
+        "e16": 1,
+        "e17": 1,
+        "e18": 1,
+        "e19": 1,
+        "e20": 1,
+        "e21": 1,
+        "e22": 1,
+        "e23": 1,
+        "e24": 1,
+        "e25": 1,
+        "e26": 1,
+        "e27": 1,
+        "e28": 1,
+        "e29": 1,
+        "e30": 1,
+        "e31": 1,
+        "e32": 1,
+        "e33": 1,
+        "e34": 1,
+        "e35": 1,
+        "e36": 1,
+        "e37": 1,
+        "e38": 1,
+        "e39": 1
+      }
+    },
+    {
+      "id": "q14",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "pop",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": true,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": true,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 0,
+        "e1": 1,
+        "e2": 0,
+        "e3": 1,
+        "e4": 0,
+        "e5": 1,
+        "e6": 0,
+        "e7": 1,
+        "e8": 0,
+        "e9": 1,
+        "e10": 0,
+        "e11": 1,
+        "e12": 0,
+        "e13": 1,
+        "e14": 0,
+        "e15": 1,
+        "e16": 0,
+        "e17": 1,
+        "e18": 0,
+        "e19": 1,
+        "e20": 0,
+        "e21": 1,
+        "e22": 0,
+        "e23": 1,
+        "e24": 0,
+        "e25": 1,
+        "e26": 0,
+        "e27": 1,
+        "e28": 0,
+        "e29": 1,
+        "e30": 0,
+        "e31": 1,
+        "e32": 0,
+        "e33": 1,
+        "e34": 0,
+        "e35": 1,
+        "e36": 0,
+        "e37": 1,
+        "e38": 0,
+        "e39": 1
+      }
+    },
+    {
+      "id": "q15",
+      "now": "2026-12-07T18:00:00Z",
+      "radiusKm": 50,
+      "candidateIds": [
+        "e0",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13",
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23",
+        "e24",
+        "e25",
+        "e26",
+        "e27",
+        "e28",
+        "e29",
+        "e30",
+        "e31",
+        "e32",
+        "e33",
+        "e34",
+        "e35",
+        "e36",
+        "e37",
+        "e38",
+        "e39"
+      ],
+      "staticProfile": {
+        "tags": [
+          {
+            "name": "rock",
+            "weight": 1
+          }
+        ],
+        "artists": []
+      },
+      "context": {
+        "sessionTags": [
+          {
+            "name": "electronic",
+            "weight": 1
+          }
+        ],
+        "sessionArtists": [],
+        "isSessionEmpty": true,
+        "timeSlot": {
+          "dayOfWeek": 1,
+          "hourOfDay": 18,
+          "isWeekend": false,
+          "isEvening": true
+        },
+        "userLocation": {
+          "lat": 45.4642,
+          "lon": 9.19
+        },
+        "weather": {
+          "isAvailable": true,
+          "isAdverse": false,
+          "tempC": 8,
+          "precipMm": 2
+        },
+        "includeUnpriced": true
+      },
+      "judgments": {
+        "e0": 1,
+        "e1": 1,
+        "e2": 1,
+        "e3": 1,
+        "e4": 1,
+        "e5": 1,
+        "e6": 1,
+        "e7": 1,
+        "e8": 1,
+        "e9": 1,
+        "e10": 1,
+        "e11": 1,
+        "e12": 1,
+        "e13": 1,
+        "e14": 1,
+        "e15": 1,
+        "e16": 1,
+        "e17": 1,
+        "e18": 1,
+        "e19": 1,
+        "e20": 1,
+        "e21": 1,
+        "e22": 1,
+        "e23": 1,
+        "e24": 1,
+        "e25": 1,
+        "e26": 1,
+        "e27": 1,
+        "e28": 1,
+        "e29": 1,
+        "e30": 1,
+        "e31": 1,
+        "e32": 1,
+        "e33": 1,
+        "e34": 1,
+        "e35": 1,
+        "e36": 1,
+        "e37": 1,
+        "e38": 1,
+        "e39": 1
+      }
+    }
+  ]
+}

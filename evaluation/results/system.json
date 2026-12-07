@@ -1,0 +1,27 @@
+{
+  "cold": 81.51929999999993,
+  "warm": {
+    "requests": 500,
+    "failures": 0,
+    "achievedRps": 49.99657423473344,
+    "p95": 15.73739999999998,
+    "p99": 88.30509999999958
+  },
+  "eventCacheHitCheck": true,
+  "eventCacheHitRatio": 0.9980119284294234,
+  "staleIfError": true,
+  "logout": true,
+  "environment": {
+    "node": "v24.15.0",
+    "providers": "simulated",
+    "database": "MongoDB",
+    "timezone": "UTC"
+  },
+  "targets": {
+    "warmP95": true,
+    "warmP99": true,
+    "cold": true,
+    "cache": true,
+    "errors": true
+  }
+}
